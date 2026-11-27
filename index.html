@@ -71,16 +71,6 @@
       opacity: 0.85;
     }
 
-    .subtle-label-warm {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 400 !important;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: #fde68a;
-      opacity: 0.9;
-    }
-
     /* Translucent Green Surfaces so Background Fireflies Glow Through */
     .expedition-card {
       background: linear-gradient(165deg, rgba(16, 46, 35, 0.36) 0%, rgba(9, 28, 21, 0.44) 100%);
@@ -368,7 +358,7 @@
 
         <div class="space-y-1.5">
           <h2 class="font-storybook text-2xl sm:text-3xl text-white leading-snug">
-            Welcome, Agent <span id="welcome-agent-name" class="text-emerald-300">Akshaya</span>!
+            Welcome, Agent <span id="welcome-agent-name" class="text-emerald-300">Agent</span>!
           </h2>
           <p class="text-xs sm:text-sm text-emerald-100/80">
             Your secret mission awaits in the Kabini canopy.
@@ -476,7 +466,7 @@
           <path d="M-20 405 Q105 348 220 392 T440 375 L440 650 L-20 650 Z" fill="#134e3a" opacity="0.58" />
           <path d="M-20 428 Q145 385 280 422 T440 408 L440 650 L-20 650 Z" fill="url(#meadowGrad)" />
 
-          <!-- Back Layer Canopy Foliage (Framed inside narrow-phone safe zone x=75..345) -->
+          <!-- Back Layer Canopy Foliage -->
           <g class="animate-canopy-sway-alt">
             <circle cx="105" cy="145" r="46" fill="#064e3b" />
             <circle cx="168" cy="122" r="54" fill="#065f46" />
@@ -519,7 +509,7 @@
           <ellipse cx="212" cy="390" rx="22" ry="8" fill="#65a30d" opacity="0.86" />
           <ellipse cx="144" cy="456" rx="24" ry="8" fill="#4d7c0f" opacity="0.82" />
 
-          <!-- Cozy Round Glowing Treehouse Windows (Upper, Middle & Attic Nook) -->
+          <!-- Cozy Round Glowing Treehouse Windows -->
           <g class="animate-lantern-glow">
             <circle cx="304" cy="228" r="20" fill="#3f271c" stroke="#855a44" stroke-width="3.6" />
             <circle cx="304" cy="228" r="15.2" fill="#fef08a" opacity="0.92" />
@@ -544,7 +534,7 @@
           <rect x="236" y="230" width="3" height="11" rx="1.5" fill="#fef3c7" />
           <path d="M230 231 C230 222 244 222 244 231 Z" fill="#fb7185" />
 
-          <!-- Fox 1: Curious Fox Exploring Lower Roots (with animated tail) -->
+          <!-- Fox 1: Curious Fox Exploring Lower Roots -->
           <g transform="translate(114, 412)">
             <g class="animate-fox-tail">
               <path d="M4 22 C-12 17 -16 28 -2 31 C4 32 9 28 9 24 Z" fill="#ea580c" />
@@ -734,8 +724,13 @@
     <main id="screen-host" class="relative z-10 hidden flex-1 space-y-4">
       <div class="expedition-card px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 border-amber-400/35">
         <div>
-          <h2 class="font-storybook text-base text-amber-300 tracking-tight">🛡️ Host HQ</h2>
-          <p class="subtle-label text-[10px]">Live tally &amp; proof audit</p>
+          <div class="flex items-center gap-2">
+            <h2 class="font-storybook text-base text-amber-300 tracking-tight">🛡️ Host HQ</h2>
+            <span id="host-sync-status-badge" class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-[10px] text-amber-200">
+              🟠 Local Only
+            </span>
+          </div>
+          <p class="subtle-label text-[10px] mt-0.5">Live tally &amp; proof audit</p>
         </div>
         <div class="flex items-center gap-1.5">
           <button
@@ -816,13 +811,24 @@
             <p class="text-[11px] text-slate-300/80">Tap any player to check tasks &amp; confirm WhatsApp proofs</p>
           </div>
 
-          <input
-            type="text"
-            id="tally-search-input"
-            oninput="renderLiveTallyList()"
-            placeholder="Filter teammate name..."
-            class="forest-input text-sm mb-3"
-          />
+          <div class="relative mb-3">
+            <input
+              type="text"
+              id="tally-search-input"
+              oninput="renderLiveTallyList()"
+              placeholder="Filter teammate name..."
+              class="forest-input text-sm pr-9"
+            />
+            <button
+              type="button"
+              id="tally-search-clear-btn"
+              onclick="clearTallySearch()"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 text-xs text-slate-200 hover:bg-white/20 flex items-center justify-center"
+              aria-label="Clear search"
+            >
+              ✕
+            </button>
+          </div>
 
           <div id="live-tally-list" class="space-y-2 max-h-[480px] overflow-y-auto pr-0.5">
             <!-- Populated dynamically -->
@@ -945,14 +951,14 @@
         </div>
       </div>
 
-      <!-- TAB 4: SHARE TRIP LINK (#cfg=...) -->
+      <!-- TAB 4: SHARE TRIP LINK (#cfg=...) & LIVE CLOUD SYNC -->
       <div id="host-panel-share" class="hidden expedition-card p-5 space-y-4">
         <div class="space-y-1.5">
           <h3 class="text-sm text-amber-400 uppercase tracking-wider">
             Share Custom Trip Link
           </h3>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Copies a shareable link containing your roster and mission deck.
+            Copies a shareable link containing your roster, mission deck, and cloud sync settings.
           </p>
         </div>
 
@@ -969,6 +975,39 @@
           id="share-link-box"
           class="hidden expedition-subcard p-3 text-[11px] font-mono text-emerald-200 break-all select-all max-h-32 overflow-y-auto"
         ></div>
+
+        <!-- Optional Firebase Live Sync Setup (Automatically bundled into the Share Link) -->
+        <div class="pt-3 border-t border-emerald-500/20 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs text-emerald-300 uppercase tracking-wider">☁️ Live Cloud Sync (Firebase)</h4>
+            <span id="host-sync-detail-label" class="text-[11px] text-slate-400">Not connected</span>
+          </div>
+          <p class="text-[11px] text-slate-300/85 leading-relaxed">
+            Paste your Firebase <code class="text-amber-200">firebaseConfig</code> object below so all 29 phones sync live to your Host HQ. Once saved, tap <strong>Generate &amp; Copy Shareable Link</strong> above so friends connect automatically.
+          </p>
+          <textarea
+            id="host-firebase-config-input"
+            rows="4"
+            placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..."}'
+            class="forest-input text-xs font-mono leading-relaxed"
+          ></textarea>
+          <div class="flex gap-2">
+            <button
+              type="button"
+              onclick="saveHostFirebaseConfig()"
+              class="btn-emerald-outline btn-host-bold flex-1 py-2.5 px-3 text-xs"
+            >
+              Connect &amp; Save Sync
+            </button>
+            <button
+              type="button"
+              onclick="clearHostFirebaseConfig()"
+              class="btn-ghost px-3 py-2.5 text-xs text-slate-300"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
       </div>
     </main>
   </div>
@@ -1029,192 +1068,193 @@
        ======================================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // -------------------------------------------------------------------------
-    // 1. CONSTANTS & STORAGE KEYS
+    // OPTIONAL: PASTE YOUR FIREBASE CONFIG HERE (OR IN HOST HQ -> 4. SHARE LINK)
+    // -------------------------------------------------------------------------
+    const CUSTOM_FIREBASE_CONFIG = null;
+
+    // -------------------------------------------------------------------------
+    // 1. CONSTANTS & DEFAULT DATA
     // -------------------------------------------------------------------------
     const HOST_PASSCODE = "2371";
-    const STORAGE_CONFIG_KEY = "kabini_undercover_cfg_v4";
+    const POINTS_PER_MISSION = 100;
+    const STORAGE_CONFIG_KEY = "kabini_undercover_config_v4";
     const STORAGE_PROFILES_KEY = "kabini_player_profiles";
     const STORAGE_ACTIVE_PLAYER_KEY = "kabini_active_player";
 
-    // Default 29-person roster starting with Akshaya + 28 sample slots editable in Host HQ
-    const DEFAULT_ROSTER = [
-      "Akshaya",
-      ...Array.from({ length: 28 }, (_, idx) => `Agent ${String(idx + 2).padStart(2, "0")}`)
-    ];
+    const DEFAULT_ROSTER = Array.from({ length: 29 }, (_, idx) => `Teammate ${String(idx + 1).padStart(2, "0")}`);
 
-    // All 24 Visual & Audio Ice-Breaker Missions
     const DEFAULT_MISSIONS = [
       {
         id: "m01",
         title: "Window Seat Cinema",
         proofType: "PHOTO",
-        leg: "Train",
-        desc: "Snap a dramatic 'main character staring thoughtfully out the window' photo of a teammate during the train ride."
+        leg: "Transit",
+        desc: "Snap a dramatic 'main character staring thoughtfully out the window' photo of a teammate during the journey."
       },
       {
         id: "m02",
         title: "0.5x Wide-Angle Squad",
         proofType: "PHOTO",
         leg: "Any",
-        desc: "Take a high-angle 0.5x ultra-wide selfie with at least 4 teammates looking overly serious."
+        desc: "Take a 0.5x ultra-wide selfie with at least 4 teammates looking overly serious into the camera."
       },
       {
         id: "m03",
-        title: "Chai / Filter Coffee Cheers",
+        title: "Chai / Coffee Cheers",
         proofType: "PHOTO",
         leg: "Any",
-        desc: "Capture a close-up photo clinking tea or filter coffee cups with a teammate at a station stop or resort buffet."
+        desc: "Capture a photo clinking tea or filter coffee cups with a teammate from another team or table."
       },
       {
         id: "m04",
-        title: "Twinning Alert!",
+        title: "Twinning Alert",
         proofType: "PHOTO",
         leg: "Any",
-        desc: "Spot two teammates wearing matching colors or patterns and get them to pose back-to-back like movie spies."
+        desc: "Spot two teammates wearing matching colors and get them to pose together back-to-back."
       },
       {
         id: "m05",
-        title: "Indie Band Album Cover",
+        title: "First Forest Spotter",
         proofType: "PHOTO",
-        leg: "Resort",
-        desc: "Direct 3 teammates to pose like a serious indie rock band on the resort lawn or beside the bus."
+        leg: "Safari",
+        desc: "Snap a clear photo of the first wild animal, peacock, or forest bird you spot near Kabini."
       },
       {
         id: "m06",
-        title: "The Peaceful Power Nap",
+        title: "Indie Band Album Cover",
         proofType: "PHOTO",
-        leg: "Train",
-        desc: "Catch a wholesome, candid photo of a teammate fast asleep during transit (keep it friendly!)."
+        leg: "Resort",
+        desc: "Stage a serious, artsy indie-rock album cover photo with 3 teammates on the lawn or beside the bus."
       },
       {
         id: "m07",
-        title: "First Kabini Wildlife Spotter",
+        title: "The Power Nap Paparazzi",
         proofType: "PHOTO",
-        leg: "Bus",
-        desc: "Snap a clear photo of the first wild animal, langur, deer, or exotic bird spotted near Kabini."
+        leg: "Transit",
+        desc: "Catch a wholesome, funny candid photo of a teammate fast asleep during transit."
       },
       {
         id: "m08",
-        title: "Forced Perspective Giant",
+        title: "Forced Perspective Illusion",
         proofType: "PHOTO",
         leg: "Resort",
-        desc: "Take a creative optical-illusion photo making it look like you are holding a teammate (or the bus) in your palm."
+        desc: "Take a creative perspective photo making it look like you are holding a teammate in the palm of your hand."
       },
       {
         id: "m09",
-        title: "Sunglasses / Mirror Reflection",
+        title: "Mirror & Sunglasses Selfie",
         proofType: "PHOTO",
-        leg: "Bus",
-        desc: "Capture a group selfie reflected in a teammate's sunglasses, bus side-mirror, or resort glass door."
+        leg: "Any",
+        desc: "Capture a reflection selfie of yourself and a teammate inside a vehicle mirror, glass door, or sunglasses."
       },
       {
         id: "m10",
-        title: "Snack Swap Diplomacy",
+        title: "Statue Freeze Frame",
         proofType: "PHOTO",
-        leg: "Train",
-        desc: "Trade snacks with someone from another bay/row and snap a celebratory photo holding your newly acquired snack."
+        leg: "Resort",
+        desc: "Convince 3 teammates to freeze mid-action like statues while you snap the photo."
       },
       {
         id: "m11",
-        title: "5-Second Slow-Mo Walk",
-        proofType: "VIDEO",
-        leg: "Resort",
-        desc: "Film a 5–8 second dramatic slow-motion video of 2–3 teammates walking out of the bus or resort lobby like action heroes."
+        title: "Snack Swap Deal",
+        proofType: "PHOTO",
+        leg: "Transit",
+        desc: "Trade snacks with someone sitting in a different row and snap a handshake photo sealing the deal."
       },
       {
         id: "m12",
-        title: "Synchronized Head Turn",
-        proofType: "VIDEO",
-        leg: "Any",
-        desc: "Record a 5-second clip where you and two teammates turn toward the camera in unison with dramatic expressions."
+        title: "Wildlife Pose Imitation",
+        proofType: "PHOTO",
+        leg: "Resort",
+        desc: "Get a teammate to strike their best leopard, elephant, or peacock pose and capture it on camera."
       },
       {
         id: "m13",
-        title: "Instant Rock-Paper-Scissors",
+        title: "Secret High-Five Chain",
         proofType: "VIDEO",
         leg: "Any",
-        desc: "Film a high-stakes best-of-3 Rock-Paper-Scissors showdown between two teammates."
+        desc: "Record a 6–10 second clip getting three different teammates to give you a high-five back-to-back."
       },
       {
         id: "m14",
-        title: "Bus Window Vibe Check",
+        title: "Slow-Motion Lobby Entrance",
         proofType: "VIDEO",
-        leg: "Bus",
-        desc: "Shoot a 6-second scenic clip panning from your cheering teammates inside the bus out to the Mysuru–Kabini greenery."
+        leg: "Resort",
+        desc: "Film a teammate walking in dramatic slow-motion for 5 seconds as if entering a movie premiere."
       },
       {
         id: "m15",
-        title: "High-Five Chain Reaction",
+        title: "Sudden Rock-Paper-Scissors",
         proofType: "VIDEO",
-        leg: "Resort",
-        desc: "Record a 7-second continuous clip of you giving high-fives to 4 different teammates in a row."
+        leg: "Any",
+        desc: "Challenge an unsuspecting teammate to a best-of-3 Rock-Paper-Scissors duel and film the showdown."
       },
       {
         id: "m16",
-        title: "3-Second Dance Hook",
+        title: "Bus Window Music Video",
         proofType: "VIDEO",
-        leg: "Resort",
-        desc: "Convince a teammate to hit a 3-second signature dance move or hook step on camera."
+        leg: "Transit",
+        desc: "Record a 7-second dramatic music-video lip-sync clip with a teammate looking out the window."
       },
       {
         id: "m17",
-        title: "Fake Travel Vlogger Intro",
+        title: "Synchronized Sip",
         proofType: "VIDEO",
-        leg: "Bus",
-        desc: "Film a 8-second enthusiastic 'Hey guys, welcome back to my travel vlog!' intro with a teammate photobombing behind you."
+        leg: "Any",
+        desc: "Film yourself and two teammates taking a sip of tea, coffee, or water in exact synchronization."
       },
       {
         id: "m18",
-        title: "David Attenborough Safari Voice",
-        proofType: "VOICE",
-        leg: "Bus",
-        desc: "Send a 8-second voice note narrating a teammate eating snacks or packing bags as if they are a rare Kabini wildlife species."
+        title: "Mini Safari Documentary",
+        proofType: "VIDEO",
+        leg: "Safari",
+        desc: "Record a 10-second David Attenborough-style nature video narrating your teammates boarding the bus or jeep."
       },
       {
         id: "m19",
-        title: "2-Line Chorus Sing-Along",
-        proofType: "VOICE",
-        leg: "Any",
-        desc: "Grab a teammate and record a 6-second voice note singing two lines of any iconic Tamil, Hindi, or English road-trip song."
+        title: "60-Second Standup Comedian",
+        proofType: "VIDEO",
+        leg: "Resort",
+        desc: "Record a teammate telling their best clean joke or funny travel story in under 10 seconds."
       },
       {
         id: "m20",
-        title: "Breaking News Bulletin",
+        title: "The Fake Nature Documentary",
         proofType: "VOICE",
-        leg: "Train",
-        desc: "Deliver a 7-second dramatic news-anchor voice note reporting a funny update from your train coach or bus row."
+        leg: "Transit",
+        desc: "Record a dramatic 8-second wildlife narrator voice note describing a teammate eating snacks."
       },
       {
         id: "m21",
-        title: "3-Word Trip Review",
+        title: "10-Second Trip Jingle",
         proofType: "VOICE",
         leg: "Any",
-        desc: "Interview 3 teammates in a single 8-second voice note—each person is only allowed to describe the trip in 3 words!"
+        desc: "Team up with one partner and record a catchy 10-second radio jingle for our Kabini trip."
       },
       {
         id: "m22",
-        title: "Jungle Animal Sound-Off",
+        title: "Breaking News Reporter",
         proofType: "VOICE",
-        leg: "Resort",
-        desc: "Record a 5-second voice note with a teammate doing your best peacock, elephant, or langur impression."
+        leg: "Any",
+        desc: "Record a serious TV news-anchor voice note reporting live on what the team is currently doing."
       },
       {
         id: "m23",
-        title: "Movie Trailer Voiceover",
+        title: "Two-Person Song Hook",
         proofType: "VOICE",
-        leg: "Any",
-        desc: "Record a deep, dramatic movie-trailer voice note introducing your squad's arrival in Kabini."
+        leg: "Transit",
+        desc: "Sing one line of a Tamil, Hindi, or English travel song and get a teammate to sing the next line on a voice note."
       },
       {
         id: "m24",
-        title: "Sunset / Bonfire Silhouette",
-        proofType: "PHOTO",
-        leg: "Resort",
-        desc: "Snap a dramatic backlit silhouette photo of teammates posing against the Kabini evening sky or resort lights."
+        title: "Hometown Fun Fact Interview",
+        proofType: "VOICE",
+        leg: "Any",
+        desc: "Record an 8-second mini-interview asking a teammate for one surprising fun fact about their hometown."
       }
     ];
 
@@ -1223,20 +1263,47 @@
     // -------------------------------------------------------------------------
     let appConfig = {
       roster: [...DEFAULT_ROSTER],
-      missions: [...DEFAULT_MISSIONS]
+      missions: [...DEFAULT_MISSIONS],
+      firebaseConfig: null
     };
 
     let playerProfiles = {};
     let activePlayerKey = "";
     let isCompletedDrawerOpen = true;
     let expandedHostPlayerKeys = new Set();
+    let lastUndoSnapshot = null;
+    let activeToastTimeout = null;
 
     let db = null;
-    let firestoreAppId = "kabini-undercover-default";
+    let firestoreAppId = "undercover_kabini_default";
     let isFirestoreConnected = false;
+    let firebaseAppInstance = null;
+    let activeSyncProjectId = "";
+
+    function normalizePlayerKey(name) {
+      return String(name || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, "_");
+    }
+
+    function normalizeRoster(list) {
+      const seen = new Set();
+      const cleaned = [];
+      for (const raw of list) {
+        const name = String(raw || "").trim();
+        if (!name) continue;
+        const key = normalizePlayerKey(name);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        cleaned.push(name);
+        if (cleaned.length >= 29) break;
+      }
+      return cleaned.length > 0 ? cleaned : [...DEFAULT_ROSTER];
+    }
 
     function escapeHtml(str) {
-      return String(str || "")
+      return String(str ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -1244,49 +1311,23 @@
         .replace(/'/g, "&#39;");
     }
 
-    function normalizePlayerKey(name) {
-      return String(name || "")
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, " ");
-    }
-
-    function formatDisplayName(name) {
-      return String(name || "")
-        .trim()
-        .replace(/\s+/g, " ")
-        .slice(0, 32);
-    }
-
-    function normalizeRoster(list) {
-      const cleaned = [];
-      const seen = new Set();
-      (Array.isArray(list) ? list : []).forEach((item) => {
-        const display = formatDisplayName(item);
-        const key = normalizePlayerKey(display);
-        if (display && !seen.has(key) && cleaned.length < 29) {
-          seen.add(key);
-          cleaned.push(display);
-        }
-      });
-      return cleaned.length > 0 ? cleaned : [...DEFAULT_ROSTER];
-    }
-
     function encodeConfigToHash(obj) {
       const json = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(json);
       let binary = "";
-      bytes.forEach((b) => {
-        binary += String.fromCharCode(b);
-      });
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
       return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
 
     function decodeConfigFromHash(hashStr) {
       try {
-        const clean = hashStr.replace(/^#cfg=/, "").replace(/-/g, "+").replace(/_/g, "/");
-        const padded = clean + "=".repeat((4 - (clean.length % 4)) % 4);
-        const binary = atob(padded);
+        const token = hashStr.replace(/^#cfg=/, "").trim();
+        if (!token) return null;
+        let b64 = token.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const binary = atob(b64);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) {
           bytes[i] = binary.charCodeAt(i);
@@ -1307,7 +1348,16 @@
     function saveProfilesLocal() {
       try {
         localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(playerProfiles));
-        localStorage.setItem(STORAGE_ACTIVE_PLAYER_KEY, activePlayerKey || "");
+      } catch (_) {}
+    }
+
+    function saveActivePlayerKeyLocal() {
+      try {
+        if (activePlayerKey) {
+          localStorage.setItem(STORAGE_ACTIVE_PLAYER_KEY, activePlayerKey);
+        } else {
+          localStorage.removeItem(STORAGE_ACTIVE_PLAYER_KEY);
+        }
       } catch (_) {}
     }
 
@@ -1321,6 +1371,9 @@
           }
           if (parsed && Array.isArray(parsed.missions) && parsed.missions.length > 0) {
             appConfig.missions = parsed.missions;
+          }
+          if (parsed && parsed.firebaseConfig && parsed.firebaseConfig.apiKey) {
+            appConfig.firebaseConfig = parsed.firebaseConfig;
           }
         }
       } catch (_) {}
@@ -1341,6 +1394,9 @@
               desc: item.d || ""
             }));
           }
+          if (shared.fb && shared.fb.apiKey && shared.fb.projectId) {
+            appConfig.firebaseConfig = shared.fb;
+          }
           saveConfigLocal();
         }
       }
@@ -1353,126 +1409,307 @@
             playerProfiles = parsedProfiles;
           }
         }
-        const savedActive = localStorage.getItem(STORAGE_ACTIVE_PLAYER_KEY);
-        if (savedActive && playerProfiles[savedActive]) {
-          activePlayerKey = savedActive;
+      } catch (_) {}
+
+      try {
+        const savedActiveKey = localStorage.getItem(STORAGE_ACTIVE_PLAYER_KEY);
+        if (savedActiveKey) {
+          activePlayerKey = normalizePlayerKey(savedActiveKey);
         }
       } catch (_) {}
     }
 
-    // -------------------------------------------------------------------------
-    // 3. REAL-TIME FIREBASE SYNC (WITH AUTOMATIC OFFLINE FALLBACK)
-    // -------------------------------------------------------------------------
-    function updateSyncIndicators(isLive) {
-      isFirestoreConnected = Boolean(isLive);
+    function getOrCreatePlayerProfile(displayName) {
+      const cleanName = String(displayName || "").trim();
+      const key = normalizePlayerKey(cleanName);
+      if (!playerProfiles[key]) {
+        playerProfiles[key] = {
+          displayName: cleanName,
+          points: 0,
+          currentMissionId: "",
+          completedHistory: [],
+          skippedIds: [],
+          updatedAt: Date.now()
+        };
+      } else if (cleanName && playerProfiles[key].displayName !== cleanName) {
+        playerProfiles[key].displayName = cleanName;
+      }
+      ensureProfileHasValidMission(playerProfiles[key]);
+      return playerProfiles[key];
     }
 
-    async function initFirebaseSync() {
-      try {
-        if (typeof __firebase_config === "undefined" || !__firebase_config) {
-          updateSyncIndicators(false);
-          return;
-        }
+    function pickNextMissionForProfile(profile, excludeMissionId = "") {
+      const deck = appConfig.missions;
+      if (!deck || deck.length === 0) return null;
+      if (deck.length === 1) return deck[0];
 
-      
-const firebaseConfig = {
-  apiKey: "AIzaSyBo33b-32-iAMh0POx_8c9MxBtoMExbLVo",
-  authDomain: "undercover-kabini.firebaseapp.com",
-  projectId: "undercover-kabini",
-  storageBucket: "undercover-kabini.firebasestorage.app",
-  messagingSenderId: "931633497603",
-  appId: "1:931633497603:web:08a36e8258cd7b8298f036",
-  measurementId: "G-EHKTNWZVF3"
-};
+      const completedIds = new Set((profile.completedHistory || []).map((item) => item.missionId));
+      const skippedIds = new Set(profile.skippedIds || []);
 
-        if (!firebaseConfig || !firebaseConfig.apiKey) {
-          updateSyncIndicators(false);
-          return;
-        }
+      // Tier 1: Uncompleted AND not recently skipped
+      let pool = deck.filter(
+        (m) => !completedIds.has(m.id) && !skippedIds.has(m.id) && m.id !== excludeMissionId
+      );
 
-        if (typeof __app_id !== "undefined" && __app_id) {
-          firestoreAppId = String(__app_id).replace(/[^a-zA-Z0-9_-]/g, "_");
-        }
-
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        onAuthStateChanged(auth, (user) => {
-          if (!user || !db) return;
-          updateSyncIndicators(true);
-
-          const configRef = doc(db, "artifacts", firestoreAppId, "public", "data", "config", "main");
-          onSnapshot(
-            configRef,
-            (snap) => {
-              if (!snap.exists()) return;
-              const data = snap.data();
-              if (Array.isArray(data.roster) && data.roster.length > 0) {
-                appConfig.roster = normalizeRoster(data.roster);
-              }
-              if (Array.isArray(data.missions) && data.missions.length > 0) {
-                appConfig.missions = data.missions;
-              }
-              saveConfigLocal();
-              if (!document.getElementById("screen-entry").classList.contains("hidden")) {
-                populatePlayerEntryScreen();
-              }
-              if (!document.getElementById("screen-host").classList.contains("hidden")) {
-                renderHostMissionsList();
-                renderLiveTallyList();
-              }
-            },
-            () => updateSyncIndicators(false)
-          );
-
-          const profilesCol = collection(db, "artifacts", firestoreAppId, "public", "data", "profiles");
-          onSnapshot(
-            profilesCol,
-            (snapshot) => {
-              snapshot.forEach((docSnap) => {
-                const key = docSnap.id;
-                const remote = docSnap.data();
-                if (!remote) return;
-                const local = playerProfiles[key];
-                if (!local || (remote.updatedAt || 0) >= (local.updatedAt || 0)) {
-                  playerProfiles[key] = {
-                    displayName: remote.displayName || (local && local.displayName) || key,
-                    points: Number(remote.points) || 0,
-                    currentMissionId: remote.currentMissionId || (local && local.currentMissionId) || "",
-                    completedHistory: Array.isArray(remote.completedHistory) ? remote.completedHistory : [],
-                    skippedIds: Array.isArray(remote.skippedIds) ? remote.skippedIds : [],
-                    updatedAt: Number(remote.updatedAt) || Date.now()
-                  };
-                }
-              });
-
-              saveProfilesLocal();
-
-              if (activePlayerKey && playerProfiles[activePlayerKey]) {
-                ensureProfileHasValidMission(playerProfiles[activePlayerKey]);
-                if (!document.getElementById("screen-play").classList.contains("hidden")) {
-                  renderPlayScreen(false);
-                }
-              }
-
-              if (!document.getElementById("screen-host").classList.contains("hidden")) {
-                renderLiveTallyList();
-              }
-            },
-            () => updateSyncIndicators(false)
-          );
-        });
-      } catch (err) {
-        console.warn("Running in offline local cache mode:", err);
-        updateSyncIndicators(false);
+      // Tier 2: Any uncompleted mission (resetting skip list)
+      if (pool.length === 0) {
+        profile.skippedIds = [];
+        pool = deck.filter((m) => !completedIds.has(m.id) && m.id !== excludeMissionId);
       }
+
+      // Tier 3: Recycle entire deck once all missions have been completed
+      if (pool.length === 0) {
+        pool = deck.filter((m) => m.id !== excludeMissionId);
+      }
+
+      if (pool.length === 0) pool = deck;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function ensureProfileHasValidMission(profile) {
+      if (!appConfig.missions || appConfig.missions.length === 0) return null;
+      const found = appConfig.missions.find((m) => m.id === profile.currentMissionId);
+      if (found) return found;
+      const next = pickNextMissionForProfile(profile, "");
+      if (next) {
+        profile.currentMissionId = next.id;
+      }
+      return next;
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. PROCEDURAL CALMING JUNGLE SOUNDSCAPE (NO BUZZING HUM)
+    // -------------------------------------------------------------------------
+    const JungleAudioEngine = {
+      ctx: null,
+      masterGain: null,
+      isPlaying: false,
+      targetGain: 0.34,
+      chirpTimer: null,
+      kalimbaTimer: null,
+      gestureHooked: false,
+
+      initGraph() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        this.ctx = new AudioCtx();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+        this.masterGain.connect(this.ctx.destination);
+
+        // Whisper-quiet filtered pink/brown noise for soft forest rustle & stream
+        const bufferSize = this.ctx.sampleRate * 3;
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.035;
+          b6 = white * 0.115926;
+        }
+
+        // Layer 1: Barely-there forest canopy rustle
+        const breezeSource = this.ctx.createBufferSource();
+        breezeSource.buffer = noiseBuffer;
+        breezeSource.loop = true;
+
+        const breezeLowpass = this.ctx.createBiquadFilter();
+        breezeLowpass.type = "lowpass";
+        breezeLowpass.frequency.setValueAtTime(320, this.ctx.currentTime);
+
+        const breezeGain = this.ctx.createGain();
+        breezeGain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+
+        const breezeLfo = this.ctx.createOscillator();
+        breezeLfo.type = "sine";
+        breezeLfo.frequency.setValueAtTime(0.09, this.ctx.currentTime);
+        const breezeLfoGain = this.ctx.createGain();
+        breezeLfoGain.gain.setValueAtTime(0.03, this.ctx.currentTime);
+        breezeLfo.connect(breezeLfoGain);
+        breezeLfoGain.connect(breezeGain.gain);
+
+        breezeSource.connect(breezeLowpass);
+        breezeLowpass.connect(breezeGain);
+        breezeGain.connect(this.masterGain);
+
+        // Layer 2: Soft distant Kabini river murmur
+        const streamSource = this.ctx.createBufferSource();
+        streamSource.buffer = noiseBuffer;
+        streamSource.loop = true;
+
+        const streamBandpass = this.ctx.createBiquadFilter();
+        streamBandpass.type = "bandpass";
+        streamBandpass.frequency.setValueAtTime(420, this.ctx.currentTime);
+        streamBandpass.Q.setValueAtTime(0.9, this.ctx.currentTime);
+
+        const streamGain = this.ctx.createGain();
+        streamGain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+
+        streamSource.connect(streamBandpass);
+        streamBandpass.connect(streamGain);
+        streamGain.connect(this.masterGain);
+
+        breezeSource.start();
+        breezeLfo.start();
+        streamSource.start();
+      },
+
+      scheduleNatureMotifs() {
+        if (this.chirpTimer) clearTimeout(this.chirpTimer);
+        if (this.kalimbaTimer) clearTimeout(this.kalimbaTimer);
+
+        const runBirdLoop = () => {
+          if (!this.isPlaying) return;
+          this.triggerSoftBirdChirp();
+          const nextMs = 3400 + Math.random() * 4400;
+          this.chirpTimer = setTimeout(runBirdLoop, nextMs);
+        };
+
+        const runKalimbaLoop = () => {
+          if (!this.isPlaying) return;
+          this.triggerWarmKalimbaNote();
+          const nextMs = 2400 + Math.random() * 2800;
+          this.kalimbaTimer = setTimeout(runKalimbaLoop, nextMs);
+        };
+
+        this.chirpTimer = setTimeout(runBirdLoop, 600);
+        this.kalimbaTimer = setTimeout(runKalimbaLoop, 300);
+      },
+
+      triggerSoftBirdChirp() {
+        if (!this.ctx || !this.isPlaying || this.ctx.state !== "running") return;
+        const now = this.ctx.currentTime;
+        const notes = 2 + Math.floor(Math.random() * 2);
+        const baseFreq = 1650 + Math.random() * 750;
+
+        for (let i = 0; i < notes; i++) {
+          const start = now + i * 0.14;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(baseFreq, start);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.24, start + 0.055);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.92, start + 0.11);
+
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(0.065, start + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.12);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(start);
+          osc.stop(start + 0.13);
+        }
+      },
+
+      triggerWarmKalimbaNote() {
+        if (!this.ctx || !this.isPlaying || this.ctx.state !== "running") return;
+        const scale = [293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
+        const freq = scale[Math.floor(Math.random() * scale.length)];
+        const now = this.ctx.currentTime;
+
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1100, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.095, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(now);
+        osc.stop(now + 2.25);
+      },
+
+      setScreenMode(mode) {
+        this.targetGain = mode === "home" ? 0.34 : 0.16;
+        if (this.ctx && this.masterGain && this.isPlaying && this.ctx.state === "running") {
+          this.masterGain.gain.setTargetAtTime(this.targetGain, this.ctx.currentTime, 0.35);
+        }
+      },
+
+      async ensureStarted() {
+        try {
+          this.initGraph();
+          if (!this.ctx) return;
+          if (this.ctx.state === "suspended") {
+            await this.ctx.resume();
+          }
+          if (!this.isPlaying) {
+            this.isPlaying = true;
+            this.masterGain.gain.setTargetAtTime(this.targetGain, this.ctx.currentTime, 0.35);
+            this.scheduleNatureMotifs();
+          }
+        } catch (_) {}
+      },
+
+      attachAutoGestureUnlock() {
+        if (this.gestureHooked) return;
+        this.gestureHooked = true;
+        const unlock = () => {
+          this.ensureStarted();
+        };
+        document.addEventListener("pointerdown", unlock, { capture: true, passive: true });
+        document.addEventListener("touchstart", unlock, { capture: true, passive: true });
+        document.addEventListener("keydown", unlock, { capture: true, passive: true });
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // 4. REAL-TIME FIREBASE SYNC (WITH AUTOMATIC OFFLINE FALLBACK)
+    // -------------------------------------------------------------------------
+    function updateSyncIndicators(isLive, statusText = "") {
+      isFirestoreConnected = Boolean(isLive);
+      const badge = document.getElementById("host-sync-status-badge");
+      const detail = document.getElementById("host-sync-detail-label");
+
+      if (badge) {
+        if (isLive) {
+          badge.className = "px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[10px] text-emerald-200";
+          badge.textContent = "🟢 Live Sync";
+        } else if (statusText && statusText.toLowerCase().includes("error")) {
+          badge.className = "px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-[10px] text-rose-200";
+          badge.textContent = "🔴 Sync Error";
+        } else {
+          badge.className = "px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-[10px] text-amber-200";
+          badge.textContent = "🟠 Local Only";
+        }
+      }
+
+      if (detail) {
+        detail.textContent = statusText || (isLive ? `Connected (${activeSyncProjectId})` : "Offline / Local Only");
+      }
+    }
+
+    function resolveFirebaseConfig() {
+      if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey && CUSTOM_FIREBASE_CONFIG.projectId) {
+        return CUSTOM_FIREBASE_CONFIG;
+      }
+      if (appConfig.firebaseConfig && appConfig.firebaseConfig.apiKey && appConfig.firebaseConfig.projectId) {
+        return appConfig.firebaseConfig;
+      }
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        const parsed = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+        if (parsed && parsed.apiKey) return parsed;
+      }
+      return null;
     }
 
     async function syncConfigToFirestore() {
@@ -1488,827 +1725,545 @@ const firebaseConfig = {
           },
           { merge: true }
         );
-      } catch (_) {}
+      } catch (err) {
+        console.warn("Could not sync config to Firestore:", err);
+      }
     }
 
-    async function syncProfileToFirestore(playerKey) {
-      if (!db || !isFirestoreConnected || !playerKey || !playerProfiles[playerKey]) return;
+    async function syncProfileToFirestore(key) {
+      if (!db || !isFirestoreConnected || !key || !playerProfiles[key]) return;
       try {
-        const prof = playerProfiles[playerKey];
-        const profRef = doc(db, "artifacts", firestoreAppId, "public", "data", "profiles", playerKey);
+        const p = playerProfiles[key];
+        const profileRef = doc(db, "artifacts", firestoreAppId, "public", "data", "profiles", key);
         await setDoc(
-          profRef,
+          profileRef,
           {
-            displayName: prof.displayName,
-            points: prof.points,
-            currentMissionId: prof.currentMissionId || "",
-            completedHistory: prof.completedHistory || [],
-            skippedIds: prof.skippedIds || [],
-            updatedAt: prof.updatedAt || Date.now()
+            displayName: p.displayName,
+            points: Number(p.points) || 0,
+            currentMissionId: p.currentMissionId || "",
+            completedHistory: Array.isArray(p.completedHistory) ? p.completedHistory : [],
+            skippedIds: Array.isArray(p.skippedIds) ? p.skippedIds : [],
+            updatedAt: Number(p.updatedAt) || Date.now()
           },
           { merge: true }
         );
-      } catch (_) {}
-    }
-
-    // -------------------------------------------------------------------------
-    // 4. ISOLATED PLAYER PROFILE & DECK CYCLING HELPERS
-    // -------------------------------------------------------------------------
-    function getOrCreateProfile(rawName) {
-      const displayName = formatDisplayName(rawName);
-      const key = normalizePlayerKey(displayName);
-      if (!key) return null;
-
-      if (!playerProfiles[key]) {
-        playerProfiles[key] = {
-          displayName,
-          points: 0,
-          currentMissionId: "",
-          completedHistory: [],
-          skippedIds: [],
-          updatedAt: Date.now()
-        };
-      } else {
-        playerProfiles[key].displayName = displayName;
-      }
-      return { key, profile: playerProfiles[key] };
-    }
-
-    function getActiveProfile() {
-      if (!activePlayerKey) return null;
-      return playerProfiles[activePlayerKey] || null;
-    }
-
-    function pickNextMissionId(profile, excludeId = "") {
-      const deck = appConfig.missions;
-      if (!deck || deck.length === 0) return "";
-      if (deck.length === 1) return deck[0].id;
-
-      const completedIds = new Set((profile.completedHistory || []).map((item) => item.missionId));
-      const skippedIds = new Set(profile.skippedIds || []);
-
-      // Tier 1: Uncompleted AND not recently skipped
-      let candidates = deck.filter(
-        (m) => m.id !== excludeId && !completedIds.has(m.id) && !skippedIds.has(m.id)
-      );
-
-      // Tier 2: Any uncompleted mission (reset skipped pool if needed)
-      if (candidates.length === 0) {
-        profile.skippedIds = [];
-        candidates = deck.filter((m) => m.id !== excludeId && !completedIds.has(m.id));
-      }
-
-      // Tier 3: Full deck completed — recycle any mission except the immediate current one
-      if (candidates.length === 0) {
-        candidates = deck.filter((m) => m.id !== excludeId);
-      }
-
-      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-      return chosen ? chosen.id : deck[0].id;
-    }
-
-    function ensureProfileHasValidMission(profile) {
-      if (!profile || !appConfig.missions.length) return;
-      const exists = appConfig.missions.some((m) => m.id === profile.currentMissionId);
-      if (!exists) {
-        profile.currentMissionId = pickNextMissionId(profile, "");
-        profile.updatedAt = Date.now();
+      } catch (err) {
+        console.warn("Could not sync profile to Firestore:", err);
       }
     }
 
-    // -------------------------------------------------------------------------
-    // 5. SCREEN 2: ACTIVE MISSION RENDERING, COMPLETION & TWO-LAYER UNDO
-    // -------------------------------------------------------------------------
-    function getProofMeta(proofType) {
-      const type = String(proofType || "PHOTO").toUpperCase();
-      if (type === "VIDEO") {
-        return {
-          badgeClass: "badge-video",
-          badgeText: "🎥 5–10s VIDEO PROOF"
-        };
-      }
-      if (type === "VOICE") {
-        return {
-          badgeClass: "badge-voice",
-          badgeText: "🎙️ VOICE NOTE PROOF"
-        };
-      }
-      return {
-        badgeClass: "badge-photo",
-        badgeText: "📸 PHOTO PROOF"
-      };
-    }
-
-    function renderPlayScreen(animateCard = false) {
-      const profile = getActiveProfile();
-      if (!profile) return;
-
-      ensureProfileHasValidMission(profile);
-      const mission =
-        appConfig.missions.find((m) => m.id === profile.currentMissionId) || appConfig.missions[0];
-
-      const nameEl = document.getElementById("active-player-name");
-      const ptsEl = document.getElementById("active-player-points");
-      const proofBadgeEl = document.getElementById("mission-proof-badge");
-      const titleEl = document.getElementById("mission-title");
-      const descEl = document.getElementById("mission-desc");
-      const cardEl = document.getElementById("active-mission-card");
-
-      const totalPts = (profile.completedHistory || []).length * 100;
-      profile.points = totalPts;
-
-      if (nameEl) nameEl.textContent = `Welcome, Agent ${profile.displayName}`;
-      if (ptsEl) ptsEl.textContent = `${totalPts} PTS`;
-
-      if (mission) {
-        const meta = getProofMeta(mission.proofType);
-        if (proofBadgeEl) {
-          proofBadgeEl.className = `${meta.badgeClass} inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs tracking-wide uppercase`;
-          proofBadgeEl.textContent = meta.badgeText;
+    async function initFirebaseSync() {
+      try {
+        const firebaseConfig = resolveFirebaseConfig();
+        if (!firebaseConfig) {
+          updateSyncIndicators(false, "No Firebase config set");
+          return;
         }
-        if (titleEl) titleEl.textContent = mission.title;
-        if (descEl) descEl.textContent = mission.desc;
+
+        if (typeof __app_id !== "undefined" && __app_id) {
+          firestoreAppId = String(__app_id).replace(/[^a-zA-Z0-9_-]/g, "_");
+        } else if (firebaseConfig.projectId) {
+          firestoreAppId = `kabini_${String(firebaseConfig.projectId).replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+        }
+
+        if (!firebaseAppInstance) {
+          firebaseAppInstance = initializeApp(firebaseConfig);
+        }
+        const auth = getAuth(firebaseAppInstance);
+        db = getFirestore(firebaseAppInstance);
+        activeSyncProjectId = firebaseConfig.projectId || "firebase";
+
+        // Attempt sign-in in the background without blocking Firestore listeners
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          signInWithCustomToken(auth, __initial_auth_token).catch(() => {});
+        } else {
+          signInAnonymously(auth).catch(() => {});
+        }
+
+        updateSyncIndicators(true, `Connected (${activeSyncProjectId})`);
+
+        if (activePlayerKey && playerProfiles[activePlayerKey]) {
+          syncProfileToFirestore(activePlayerKey);
+        }
+
+        const configRef = doc(db, "artifacts", firestoreAppId, "public", "data", "config", "main");
+        onSnapshot(
+          configRef,
+          (snap) => {
+            updateSyncIndicators(true, `Connected (${activeSyncProjectId})`);
+            if (!snap.exists()) return;
+            const data = snap.data();
+            if (Array.isArray(data.roster) && data.roster.length > 0) {
+              appConfig.roster = normalizeRoster(data.roster);
+            }
+            if (Array.isArray(data.missions) && data.missions.length > 0) {
+              appConfig.missions = data.missions;
+            }
+            saveConfigLocal();
+            if (!document.getElementById("screen-entry").classList.contains("hidden")) {
+              populatePlayerEntryScreen();
+            }
+            if (!document.getElementById("screen-host").classList.contains("hidden")) {
+              renderHostMissionsList();
+              renderLiveTallyList();
+            }
+          },
+          (err) => {
+            console.warn("Firestore config listener error:", err);
+            updateSyncIndicators(false, `Sync error: ${err.code || "Check Firestore rules"}`);
+          }
+        );
+
+        const profilesCol = collection(db, "artifacts", firestoreAppId, "public", "data", "profiles");
+        onSnapshot(
+          profilesCol,
+          (snapshot) => {
+            updateSyncIndicators(true, `Connected (${activeSyncProjectId})`);
+            snapshot.forEach((docSnap) => {
+              const key = docSnap.id;
+              const remote = docSnap.data();
+              if (!remote) return;
+              const local = playerProfiles[key];
+              if (!local || (remote.updatedAt || 0) >= (local.updatedAt || 0)) {
+                playerProfiles[key] = {
+                  displayName: remote.displayName || (local && local.displayName) || key,
+                  points: Number(remote.points) || 0,
+                  currentMissionId: remote.currentMissionId || (local && local.currentMissionId) || "",
+                  completedHistory: Array.isArray(remote.completedHistory) ? remote.completedHistory : [],
+                  skippedIds: Array.isArray(remote.skippedIds) ? remote.skippedIds : [],
+                  updatedAt: Number(remote.updatedAt) || Date.now()
+                };
+              }
+            });
+
+            saveProfilesLocal();
+
+            if (activePlayerKey && playerProfiles[activePlayerKey]) {
+              ensureProfileHasValidMission(playerProfiles[activePlayerKey]);
+              if (!document.getElementById("screen-play").classList.contains("hidden")) {
+                renderPlayScreen(false);
+              }
+            }
+
+            if (!document.getElementById("screen-host").classList.contains("hidden")) {
+              renderLiveTallyList();
+            }
+          },
+          (err) => {
+            console.warn("Firestore profiles listener error:", err);
+            updateSyncIndicators(false, `Sync error: ${err.code || "Check Firestore rules"}`);
+          }
+        );
+      } catch (err) {
+        console.warn("Running in offline local cache mode:", err);
+        updateSyncIndicators(false, `Sync error: ${err.message || "Offline"}`);
       }
-
-      if (animateCard && cardEl) {
-        cardEl.classList.remove("animate-card-deal");
-        void cardEl.offsetWidth;
-        cardEl.classList.add("animate-card-deal");
-      }
-
-      renderCompletedDrawer(profile);
-    }
-
-    function renderCompletedDrawer(profile) {
-      const history = Array.isArray(profile.completedHistory) ? profile.completedHistory : [];
-      const countPill = document.getElementById("completed-count-pill");
-      const listContainer = document.getElementById("completed-list-container");
-
-      if (countPill) countPill.textContent = `${history.length}`;
-      if (!listContainer) return;
-
-      if (history.length === 0) {
-        listContainer.innerHTML = `
-          <div class="expedition-subcard p-3.5 text-center text-xs text-emerald-100/65">
-            No completed missions yet.
-          </div>
-        `;
-        return;
-      }
-
-      listContainer.innerHTML = [...history]
-        .reverse()
-        .map((item) => {
-          return `
-            <div class="expedition-subcard px-3.5 py-2.5 flex items-center justify-between gap-2.5">
-              <span class="text-xs sm:text-sm text-emerald-50 truncate">${escapeHtml(item.title)}</span>
-
-              <button
-                type="button"
-                onclick="undoCompletedMissionByUid('${escapeHtml(item.uid)}')"
-                class="btn-ghost px-2.5 py-1 text-[11px] text-amber-300 border-amber-400/35 shrink-0"
-                title="Undo this completion"
-              >
-                ↩️ Undo
-              </button>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function toggleCompletedDrawer() {
-      isCompletedDrawerOpen = !isCompletedDrawerOpen;
-      const body = document.getElementById("completed-drawer-body");
-      const toggle = document.getElementById("completed-drawer-toggle");
-      const chevron = document.getElementById("completed-drawer-chevron");
-
-      if (body) body.classList.toggle("hidden", !isCompletedDrawerOpen);
-      if (toggle) toggle.setAttribute("aria-expanded", String(isCompletedDrawerOpen));
-      if (chevron) {
-        chevron.classList.toggle("rotate-180", isCompletedDrawerOpen);
-      }
-    }
-
-    function markMissionCompleted() {
-      const profile = getActiveProfile();
-      if (!profile) return;
-
-      JungleAudioEngine.ensureStarted();
-
-      const mission =
-        appConfig.missions.find((m) => m.id === profile.currentMissionId) || appConfig.missions[0];
-      if (!mission) return;
-
-      const entry = {
-        uid: `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        missionId: mission.id,
-        title: mission.title,
-        proofType: mission.proofType || "PHOTO",
-        completedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        verifiedByHost: false
-      };
-
-      if (!Array.isArray(profile.completedHistory)) {
-        profile.completedHistory = [];
-      }
-      profile.completedHistory.push(entry);
-      profile.points = profile.completedHistory.length * 100;
-      profile.currentMissionId = pickNextMissionId(profile, mission.id);
-      profile.updatedAt = Date.now();
-
-      saveProfilesLocal();
-      syncProfileToFirestore(activePlayerKey);
-
-      playChime(660, 0.09);
-      setTimeout(() => playChime(880, 0.12), 95);
-
-      renderPlayScreen(true);
-      showToast(`Completed "${mission.title}" (+100 PTS)!`, "success", entry.uid);
-    }
-
-    function skipOrRerollMission() {
-      const profile = getActiveProfile();
-      if (!profile) return;
-
-      JungleAudioEngine.ensureStarted();
-
-      const currentId = profile.currentMissionId;
-      if (!Array.isArray(profile.skippedIds)) {
-        profile.skippedIds = [];
-      }
-      if (currentId && !profile.skippedIds.includes(currentId)) {
-        profile.skippedIds.push(currentId);
-      }
-
-      profile.currentMissionId = pickNextMissionId(profile, currentId);
-      profile.updatedAt = Date.now();
-
-      saveProfilesLocal();
-      syncProfileToFirestore(activePlayerKey);
-
-      playChime(440, 0.06);
-      renderPlayScreen(true);
-    }
-
-    function undoCompletedMissionByUid(entryUid) {
-      const profile = getActiveProfile();
-      if (!profile || !Array.isArray(profile.completedHistory)) return;
-
-      const idx = profile.completedHistory.findIndex((item) => item.uid === entryUid);
-      if (idx === -1) return;
-
-      const [removed] = profile.completedHistory.splice(idx, 1);
-      profile.points = profile.completedHistory.length * 100;
-
-      if (removed && appConfig.missions.some((m) => m.id === removed.missionId)) {
-        profile.currentMissionId = removed.missionId;
-      }
-      profile.updatedAt = Date.now();
-
-      saveProfilesLocal();
-      syncProfileToFirestore(activePlayerKey);
-
-      playChime(390, 0.07);
-      renderPlayScreen(true);
-      showToast(`↩️ Undid "${removed.title}" (-100 PTS).`, "info");
     }
 
     // -------------------------------------------------------------------------
-    // 6. SCREEN ROUTING & NON-BLOCKING TOAST NOTIFICATIONS
+    // 5. NAVIGATION, WELCOME OVERLAY & TOAST NOTIFICATIONS
     // -------------------------------------------------------------------------
     function showScreen(screenId) {
+      const shell = document.getElementById("app-shell");
+      if (shell) {
+        if (screenId === "screen-entry") {
+          shell.classList.add("h-[100dvh]", "overflow-hidden");
+          shell.classList.remove("min-h-[100dvh]");
+        } else {
+          shell.classList.remove("h-[100dvh]", "overflow-hidden");
+          shell.classList.add("min-h-[100dvh]");
+        }
+      }
+
       ["screen-entry", "screen-play", "screen-host"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle("hidden", id !== screenId);
       });
 
-      // Keep home screen completely static (non-scrolling), while allowing play/host screens to scroll if needed
-      const shell = document.getElementById("app-shell");
-      const isHome = screenId === "screen-entry";
-      document.body.style.overflow = isHome ? "hidden" : "";
-      if (shell) {
-        shell.classList.toggle("h-[100dvh]", isHome);
-        shell.classList.toggle("overflow-hidden", isHome);
-        shell.classList.toggle("min-h-[100dvh]", !isHome);
-      }
-
-      // Mild & hearable on homescreen; reduced softer volume on signed-in/host screens
-      JungleAudioEngine.setScreenMode(isHome ? "home" : "play");
+      JungleAudioEngine.setScreenMode(screenId === "screen-entry" ? "home" : "signed-in");
     }
 
-    function showToast(message, type = "info", undoUid = "") {
+    function showToast(message, type = "info", undoCallback = null, durationMs = 3400) {
       const container = document.getElementById("toast-container");
       if (!container) return;
 
-      container.innerHTML = "";
+      if (activeToastTimeout) {
+        clearTimeout(activeToastTimeout);
+        activeToastTimeout = null;
+      }
 
-      const borderClass =
-        type === "success"
-          ? "border-emerald-400/50 bg-[#0d2d22]/95 text-emerald-100"
-          : type === "error"
-            ? "border-rose-400/50 bg-[#2b1016]/95 text-rose-100"
-            : "border-amber-400/45 bg-[#102920]/95 text-amber-100";
+      const palette = {
+        success: "bg-[#0d3326]/95 border-emerald-400/50 text-emerald-100",
+        error: "bg-[#331018]/95 border-rose-400/50 text-rose-100",
+        info: "bg-[#0e2a20]/95 border-amber-400/45 text-amber-100"
+      };
 
-      const toast = document.createElement("div");
-      toast.className = `fade-in pointer-events-auto rounded-2xl border ${borderClass} px-4 py-3 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 text-xs sm:text-sm`;
-
-      const undoButtonHtml = undoUid
-        ? `<button
-            type="button"
-            onclick="undoCompletedMissionByUid('${escapeHtml(undoUid)}')"
-            class="px-3 py-1 rounded-xl bg-amber-400 text-emerald-950 font-semibold text-xs shrink-0 hover:brightness-105 active:scale-95 transition"
-          >
-            ↩️ Undo
-          </button>`
+      const styleClass = palette[type] || palette.info;
+      const undoHtml = undoCallback
+        ? `<button type="button" onclick="undoLastToastAction()" class="ml-auto px-2.5 py-1 rounded-lg bg-amber-400 text-emerald-950 font-bold text-xs shrink-0 hover:brightness-105">↩️ Undo</button>`
         : "";
 
-      toast.innerHTML = `
-        <span class="leading-snug">${escapeHtml(message)}</span>
-        ${undoButtonHtml}
+      container.innerHTML = `
+        <div class="fade-in pointer-events-auto rounded-2xl border px-4 py-3 shadow-2xl backdrop-blur-md flex items-center gap-2.5 text-xs sm:text-sm ${styleClass}">
+          <span class="leading-snug">${escapeHtml(message)}</span>
+          ${undoHtml}
+        </div>
       `;
 
-      container.appendChild(toast);
-
-      const timeoutMs = undoUid ? 7000 : 3200;
-      setTimeout(() => {
-        if (toast.parentNode === container) {
-          toast.remove();
-        }
-      }, timeoutMs);
+      activeToastTimeout = setTimeout(() => {
+        container.innerHTML = "";
+        lastUndoSnapshot = null;
+      }, durationMs);
     }
 
-    // -------------------------------------------------------------------------
-    // 7. SOUND CHIMES & LOGIN WELCOME CELEBRATION OVERLAY
-    // -------------------------------------------------------------------------
-    function playChime(freq = 620, durationSec = 0.08) {
+    function playChime(type = "complete") {
       try {
-        if (!JungleAudioEngine.ctx) {
-          JungleAudioEngine.initGraph();
-        }
-        const ctx = JungleAudioEngine.ctx;
-        if (!ctx) return;
-        if (ctx.state === "suspended") {
-          ctx.resume().catch(() => {});
-        }
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = JungleAudioEngine.ctx || new AudioCtx();
         const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.07, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + durationSec + 0.02);
+        const freqs = type === "welcome" ? [440, 554.37, 659.25, 880] : [523.25, 659.25, 783.99];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now + idx * 0.075);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.075);
+          gain.gain.linearRampToValueAtTime(0.08, now + idx * 0.075 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.075 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.075);
+          osc.stop(now + idx * 0.075 + 0.38);
+        });
       } catch (_) {}
     }
 
-    function playWelcomeFanfare() {
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((freq, idx) => {
-        setTimeout(() => playChime(freq, 0.14), idx * 95);
-      });
-    }
-
-    function triggerWelcomeCelebration(displayName) {
+    function triggerWelcomeCelebration(agentName) {
       const overlay = document.getElementById("welcome-celebration-overlay");
       const nameEl = document.getElementById("welcome-agent-name");
       const particlesEl = document.getElementById("welcome-particles-layer");
-      if (!overlay || !nameEl || !particlesEl) return;
+      if (!overlay) return;
 
-      nameEl.textContent = displayName;
-      particlesEl.innerHTML = "";
+      if (nameEl) nameEl.textContent = agentName;
 
-      const symbols = ["🌿", "🍃", "✨", "🌱", "🐾", "🦊"];
-      for (let i = 0; i < 18; i++) {
-        const span = document.createElement("span");
-        span.className = "welcome-leaf-particle absolute text-base select-none";
-        span.textContent = symbols[i % symbols.length];
-        span.style.left = `${6 + Math.random() * 88}%`;
-        span.style.top = `${-12 + Math.random() * 28}%`;
-        span.style.animationDelay = `${(Math.random() * 0.55).toFixed(2)}s`;
-        particlesEl.appendChild(span);
+      if (particlesEl) {
+        const icons = ["🍃", "🌿", "✨", "🍂", "🌱"];
+        particlesEl.innerHTML = Array.from({ length: 14 }, (_, idx) => {
+          const icon = icons[idx % icons.length];
+          const left = 6 + ((idx * 17) % 88);
+          const delay = (idx * 0.11).toFixed(2);
+          return `<span class="welcome-leaf-particle absolute top-2 text-base" style="left:${left}%; animation-delay:${delay}s;">${icon}</span>`;
+        }).join("");
       }
 
-      // Stays visible until the player explicitly taps "Let's Go"
       overlay.classList.remove("hidden");
-      playWelcomeFanfare();
+      playChime("welcome");
     }
 
     function dismissWelcomeCelebration() {
-      JungleAudioEngine.ensureStarted();
       const overlay = document.getElementById("welcome-celebration-overlay");
       if (overlay) overlay.classList.add("hidden");
     }
 
     // -------------------------------------------------------------------------
-    // 8. SCREEN 1: PLAYER SELECTION & PROFILE LOCK-IN
+    // 6. SCREEN 1 (HOME ENTRY) & SCREEN 2 (ACTIVE GAMEPLAY)
     // -------------------------------------------------------------------------
     function populatePlayerEntryScreen() {
-      const select = document.getElementById("player-select");
-      if (!select) return;
+      const selectEl = document.getElementById("player-select");
+      if (!selectEl) return;
 
-      const optionsHtml = appConfig.roster
-        .map((name, idx) => {
-          const num = String(idx + 1).padStart(2, "0");
-          const prof = playerProfiles[normalizePlayerKey(name)];
-          const ptsTag = prof && prof.points > 0 ? ` (${prof.points} PTS)` : "";
-          return `<option value="${escapeHtml(name)}">#${num} — ${escapeHtml(name)}${ptsTag}</option>`;
-        })
+      selectEl.innerHTML = appConfig.roster
+        .map((name) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`)
         .join("");
-
-      select.innerHTML = optionsHtml;
-      select.selectedIndex = 0;
     }
 
     function startPlaying() {
-      // Prevent changing profile if already locked in on this device
-      if (activePlayerKey && playerProfiles[activePlayerKey]) {
-        renderPlayScreen(false);
-        showScreen("screen-play");
-        showToast("🔒 Your profile is locked on this phone.", "info");
-        return;
-      }
-
       JungleAudioEngine.ensureStarted();
-
       const selectEl = document.getElementById("player-select");
-      const chosenName = formatDisplayName(selectEl ? selectEl.value : "");
-
+      const chosenName = selectEl ? selectEl.value.trim() : "";
       if (!chosenName) {
-        showToast("Please select your name to start!", "error");
+        showToast("Please select your name first.", "error");
         return;
       }
 
-      activatePlayerByName(chosenName);
-    }
+      const profile = getOrCreatePlayerProfile(chosenName);
+      activePlayerKey = normalizePlayerKey(profile.displayName);
+      profile.updatedAt = Date.now();
 
-    function activatePlayerByName(rawName) {
-      const res = getOrCreateProfile(rawName);
-      if (!res) return;
-
-      activePlayerKey = res.key;
-      ensureProfileHasValidMission(res.profile);
       saveProfilesLocal();
+      saveActivePlayerKeyLocal();
       syncProfileToFirestore(activePlayerKey);
 
       renderPlayScreen(true);
       showScreen("screen-play");
-      triggerWelcomeCelebration(res.profile.displayName);
+      triggerWelcomeCelebration(profile.displayName);
     }
 
-    function switchPlayer() {
-      if (activePlayerKey && playerProfiles[activePlayerKey]) {
-        showToast("🔒 Profile is locked to prevent tampering.", "info");
+    function getProofBadgeMeta(proofType) {
+      const upper = String(proofType || "PHOTO").toUpperCase();
+      if (upper === "VIDEO") {
+        return { label: "🎥 5–10s VIDEO PROOF", cls: "badge-video" };
+      }
+      if (upper === "VOICE") {
+        return { label: "🎙️ VOICE NOTE PROOF", cls: "badge-voice" };
+      }
+      return { label: "📸 PHOTO PROOF", cls: "badge-photo" };
+    }
+
+    function renderPlayScreen(animateCard = false) {
+      if (!activePlayerKey || !playerProfiles[activePlayerKey]) {
+        showScreen("screen-entry");
         return;
       }
-      populatePlayerEntryScreen();
-      showScreen("screen-entry");
-    }
 
-    // Host-only helper (inside PIN-protected Host HQ) in case an organizer needs to unlock a phone
-    function hostUnlockDeviceProfile() {
-      activePlayerKey = "";
-      saveProfilesLocal();
-      populatePlayerEntryScreen();
-      showScreen("screen-entry");
-      showToast("🔓 Device profile unlocked by Host.", "info");
-    }
+      const profile = playerProfiles[activePlayerKey];
+      const mission = ensureProfileHasValidMission(profile);
 
-    // -------------------------------------------------------------------------
-    // 9. PROCEDURAL CALMING JUNGLE AMBIENCE ENGINE (DEFAULT ON)
-    // -------------------------------------------------------------------------
-    const JungleAudioEngine = {
-      ctx: null,
-      masterGain: null,
-      isEnabled: true,
-      screenMode: "home",
-      isRunning: false,
-      hasPlayedInitialCue: false,
-      birdTimer: null,
-      kalimbaTimer: null,
+      const headerNameEl = document.getElementById("active-player-name");
+      const headerPtsEl = document.getElementById("active-player-points");
+      if (headerNameEl) headerNameEl.textContent = `Welcome, Agent ${profile.displayName}`;
+      if (headerPtsEl) headerPtsEl.textContent = `${profile.points || 0} PTS`;
 
-      loadPrefs() {
-        // Default ON: mild & hearable on homescreen, softer once signed in
-        this.isEnabled = true;
-      },
-
-      getTargetGain() {
-        if (!this.isEnabled) return 0;
-        // Mild & clearly hearable on homescreen (0.34); reduced gentle level once signed in (0.16)
-        return this.screenMode === "home" ? 0.34 : 0.16;
-      },
-
-      setScreenMode(mode) {
-        this.screenMode = mode === "home" ? "home" : "play";
-        if (this.masterGain && this.ctx && this.ctx.state === "running") {
-          this.masterGain.gain.setTargetAtTime(this.getTargetGain(), this.ctx.currentTime, 0.45);
-        }
-      },
-
-      initGraph() {
-        if (this.ctx) return;
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-
-        const ctx = new AudioCtx();
-        this.ctx = ctx;
-
-        const masterGain = ctx.createGain();
-        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-        masterGain.connect(ctx.destination);
-        this.masterGain = masterGain;
-
-        // Create 6-second seamless pink/brown noise buffer for rainforest breeze & stream
-        const sampleRate = ctx.sampleRate;
-        const length = sampleRate * 6;
-        const noiseBuffer = ctx.createBuffer(1, length, sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        for (let i = 0; i < length; i++) {
-          const white = Math.random() * 2 - 1;
-          b0 = 0.99886 * b0 + white * 0.0555179;
-          b1 = 0.99332 * b1 + white * 0.0750759;
-          b2 = 0.96900 * b2 + white * 0.1538520;
-          b3 = 0.86650 * b3 + white * 0.3104856;
-          b4 = 0.55000 * b4 + white * 0.5329522;
-          b5 = -0.7616 * b5 - white * 0.0168980;
-          const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.14;
-          b6 = white * 0.115926;
-          data[i] = pink;
-        }
-
-        // Layer 1: Whisper-Soft Distant Rainforest Breeze (toned way down to avoid static/buzz)
-        const breezeSource = ctx.createBufferSource();
-        breezeSource.buffer = noiseBuffer;
-        breezeSource.loop = true;
-
-        const breezeLowpass = ctx.createBiquadFilter();
-        breezeLowpass.type = "lowpass";
-        breezeLowpass.frequency.setValueAtTime(320, ctx.currentTime);
-        breezeLowpass.Q.setValueAtTime(0.5, ctx.currentTime);
-
-        const breezeGain = ctx.createGain();
-        breezeGain.gain.setValueAtTime(0.08, ctx.currentTime);
-
-        const breezeLfo = ctx.createOscillator();
-        breezeLfo.type = "sine";
-        breezeLfo.frequency.setValueAtTime(0.08, ctx.currentTime);
-        const breezeLfoDepth = ctx.createGain();
-        breezeLfoDepth.gain.setValueAtTime(90, ctx.currentTime);
-        breezeLfo.connect(breezeLfoDepth);
-        breezeLfoDepth.connect(breezeLowpass.frequency);
-
-        breezeSource.connect(breezeLowpass);
-        breezeLowpass.connect(breezeGain);
-        breezeGain.connect(masterGain);
-
-        // Layer 2: Subtle Distant River Murmur
-        const streamSource = ctx.createBufferSource();
-        streamSource.buffer = noiseBuffer;
-        streamSource.loop = true;
-
-        const streamBandpass = ctx.createBiquadFilter();
-        streamBandpass.type = "bandpass";
-        streamBandpass.frequency.setValueAtTime(420, ctx.currentTime);
-        streamBandpass.Q.setValueAtTime(0.9, ctx.currentTime);
-
-        const streamGain = ctx.createGain();
-        streamGain.gain.setValueAtTime(0.05, ctx.currentTime);
-
-        const streamLfo = ctx.createOscillator();
-        streamLfo.type = "sine";
-        streamLfo.frequency.setValueAtTime(0.15, ctx.currentTime);
-        const streamLfoDepth = ctx.createGain();
-        streamLfoDepth.gain.setValueAtTime(75, ctx.currentTime);
-        streamLfo.connect(streamLfoDepth);
-        streamLfoDepth.connect(streamBandpass.frequency);
-
-        streamSource.connect(streamBandpass);
-        streamBandpass.connect(streamGain);
-        streamGain.connect(masterGain);
-
-        // Continuous triangle-wave pad removed to eliminate constant background buzzing;
-        // Bird chirps and kalimba notes remain unchanged.
-        breezeSource.start();
-        breezeLfo.start();
-        streamSource.start();
-        streamLfo.start();
-        this.isRunning = true;
-      },
-
-      playInitialRunningMotif() {
-        if (this.hasPlayedInitialCue || !this.isEnabled || !this.ctx || this.ctx.state !== "running") {
-          return;
-        }
-        this.hasPlayedInitialCue = true;
-        setTimeout(() => {
-          if (this.isEnabled && this.ctx && this.ctx.state === "running") {
-            this.triggerWarmKalimbaNote();
-          }
-        }, 120);
-        setTimeout(() => {
-          if (this.isEnabled && this.ctx && this.ctx.state === "running") {
-            this.triggerSoftBirdChirp();
-          }
-        }, 680);
-        setTimeout(() => {
-          if (this.isEnabled && this.ctx && this.ctx.state === "running") {
-            this.triggerWarmKalimbaNote();
-          }
-        }, 1250);
-      },
-
-      scheduleNatureEvents() {
-        if (this.ctx && this.ctx.state === "running") {
-          this.playInitialRunningMotif();
-        }
-        if (this.birdTimer || this.kalimbaTimer || !this.isEnabled) return;
-
-        // Layer 4: Soft Distant Bird Chirps
-        const queueBird = () => {
-          const delayMs = 3400 + Math.random() * 4600;
-          this.birdTimer = setTimeout(() => {
-            if (this.isEnabled && this.ctx && this.ctx.state === "running") {
-              this.triggerSoftBirdChirp();
-            }
-            if (this.isEnabled) queueBird();
-          }, delayMs);
-        };
-
-        // Layer 5: Warm Pentatonic Kalimba Ambient Notes
-        const queueKalimba = () => {
-          const delayMs = 2600 + Math.random() * 3800;
-          this.kalimbaTimer = setTimeout(() => {
-            if (this.isEnabled && this.ctx && this.ctx.state === "running") {
-              this.triggerWarmKalimbaNote();
-            }
-            if (this.isEnabled) queueKalimba();
-          }, delayMs);
-        };
-
-        queueBird();
-        queueKalimba();
-      },
-
-      clearEventTimers() {
-        if (this.birdTimer) { clearTimeout(this.birdTimer); this.birdTimer = null; }
-        if (this.kalimbaTimer) { clearTimeout(this.kalimbaTimer); this.kalimbaTimer = null; }
-      },
-
-      triggerSoftBirdChirp() {
-        if (!this.ctx || !this.masterGain) return;
-        const now = this.ctx.currentTime;
-        const notes = Math.random() > 0.45 ? 2 : 3;
-        const baseFreq = 1650 + Math.random() * 550;
-
-        for (let i = 0; i < notes; i++) {
-          const start = now + i * 0.17;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(baseFreq * (i % 2 === 0 ? 1 : 1.18), start);
-          osc.frequency.exponentialRampToValueAtTime(baseFreq * (i % 2 === 0 ? 1.24 : 0.94), start + 0.12);
-
-          gain.gain.setValueAtTime(0.0001, start);
-          gain.gain.linearRampToValueAtTime(0.18, start + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
-
-          osc.connect(gain);
-          gain.connect(this.masterGain);
-          osc.start(start);
-          osc.stop(start + 0.17);
-        }
-      },
-
-      triggerWarmKalimbaNote() {
-        if (!this.ctx || !this.masterGain) return;
-        const pentatonic = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25];
-        const freq = pentatonic[Math.floor(Math.random() * pentatonic.length)];
-        const now = this.ctx.currentTime;
-
-        const osc = this.ctx.createOscillator();
-        const overtone = this.ctx.createOscillator();
-        const filter = this.ctx.createBiquadFilter();
-        const noteGain = this.ctx.createGain();
-
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-
-        overtone.type = "triangle";
-        overtone.frequency.setValueAtTime(freq * 2, now);
-
-        const overtoneGain = this.ctx.createGain();
-        overtoneGain.gain.setValueAtTime(0.05, now);
-        overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
-
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(1400, now);
-
-        noteGain.gain.setValueAtTime(0.0001, now);
-        noteGain.gain.linearRampToValueAtTime(0.24, now + 0.02);
-        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
-
-        osc.connect(filter);
-        overtone.connect(overtoneGain);
-        overtoneGain.connect(filter);
-        filter.connect(noteGain);
-        noteGain.connect(this.masterGain);
-
-        osc.start(now);
-        overtone.start(now);
-        osc.stop(now + 1.5);
-        overtone.stop(now + 1.5);
-      },
-
-      unlockFromGesture() {
-        if (!this.isEnabled) return;
-        try {
-          this.initGraph();
-          if (this.ctx && this.ctx.state === "suspended") {
-            this.ctx.resume().then(() => {
-              if (this.masterGain && this.ctx) {
-                this.masterGain.gain.setTargetAtTime(this.getTargetGain(), this.ctx.currentTime, 0.25);
-              }
-              this.playInitialRunningMotif();
-            }).catch(() => {});
-          }
-          if (this.ctx && this.ctx.state === "running") {
-            if (this.masterGain) {
-              this.masterGain.gain.setTargetAtTime(this.getTargetGain(), this.ctx.currentTime, 0.25);
-            }
-            this.playInitialRunningMotif();
-          }
-          this.scheduleNatureEvents();
-        } catch (_) {}
-      },
-
-      async ensureStarted() {
-        if (!this.isEnabled) return;
-        try {
-          this.initGraph();
-          if (this.ctx && this.ctx.state === "suspended") {
-            await this.ctx.resume();
-          }
-          if (this.masterGain && this.ctx && this.ctx.state === "running") {
-            this.masterGain.gain.setTargetAtTime(this.getTargetGain(), this.ctx.currentTime, 0.3);
-          }
-          this.scheduleNatureEvents();
-        } catch (_) {}
+      const cardEl = document.getElementById("active-mission-card");
+      if (cardEl && animateCard) {
+        cardEl.classList.remove("animate-card-deal");
+        void cardEl.offsetWidth;
+        cardEl.classList.add("animate-card-deal");
       }
-    };
+
+      if (mission) {
+        const badgeMeta = getProofBadgeMeta(mission.proofType);
+        const badgeEl = document.getElementById("mission-proof-badge");
+        const titleEl = document.getElementById("mission-title");
+        const descEl = document.getElementById("mission-desc");
+
+        if (badgeEl) {
+          badgeEl.className = `${badgeMeta.cls} inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs tracking-wide uppercase`;
+          badgeEl.textContent = badgeMeta.label;
+        }
+        if (titleEl) titleEl.textContent = mission.title;
+        if (descEl) descEl.textContent = mission.desc;
+      }
+
+      renderCompletedMissionsList(profile);
+    }
+
+    function renderCompletedMissionsList(profile) {
+      const history = Array.isArray(profile.completedHistory) ? profile.completedHistory : [];
+      const countPill = document.getElementById("completed-count-pill");
+      const listEl = document.getElementById("completed-list-container");
+      if (countPill) countPill.textContent = String(history.length);
+      if (!listEl) return;
+
+      if (history.length === 0) {
+        listEl.innerHTML = `
+          <p class="text-xs text-emerald-100/65 py-3 text-center">
+            No completed missions yet — complete your first task above!
+          </p>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = history
+        .map(
+          (entry) => `
+          <div class="expedition-subcard px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+            <span class="text-xs sm:text-sm text-emerald-50 truncate">${escapeHtml(entry.title)}</span>
+            <button
+              type="button"
+              onclick="undoCompletedMissionByUid('${escapeHtml(entry.uid)}')"
+              class="btn-ghost px-2.5 py-1 text-[11px] text-amber-200 border-amber-400/30 shrink-0"
+            >
+              ↩️ Undo
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function toggleCompletedDrawer() {
+      isCompletedDrawerOpen = !isCompletedDrawerOpen;
+      const bodyEl = document.getElementById("completed-drawer-body");
+      const chevronEl = document.getElementById("completed-drawer-chevron");
+      const toggleBtn = document.getElementById("completed-drawer-toggle");
+
+      if (bodyEl) bodyEl.classList.toggle("hidden", !isCompletedDrawerOpen);
+      if (chevronEl) chevronEl.classList.toggle("rotate-180", isCompletedDrawerOpen);
+      if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(isCompletedDrawerOpen));
+    }
+
+    function markMissionCompleted() {
+      JungleAudioEngine.ensureStarted();
+      if (!activePlayerKey || !playerProfiles[activePlayerKey]) return;
+
+      const profile = playerProfiles[activePlayerKey];
+      const currentMission = ensureProfileHasValidMission(profile);
+      if (!currentMission) return;
+
+      const uid = `cmp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const entry = {
+        uid,
+        missionId: currentMission.id,
+        title: currentMission.title,
+        proofType: currentMission.proofType || "PHOTO",
+        points: POINTS_PER_MISSION,
+        completedAt: Date.now(),
+        verified: false
+      };
+
+      lastUndoSnapshot = {
+        playerKey: activePlayerKey,
+        uid,
+        previousMissionId: currentMission.id
+      };
+
+      profile.completedHistory = [entry, ...(profile.completedHistory || [])];
+      profile.points = (Number(profile.points) || 0) + POINTS_PER_MISSION;
+
+      const nextMission = pickNextMissionForProfile(profile, currentMission.id);
+      if (nextMission) {
+        profile.currentMissionId = nextMission.id;
+      }
+      profile.updatedAt = Date.now();
+
+      saveProfilesLocal();
+      syncProfileToFirestore(activePlayerKey);
+      renderPlayScreen(true);
+      playChime("complete");
+
+      showToast(
+        `+${POINTS_PER_MISSION} PTS! "${currentMission.title}" logged.`,
+        "success",
+        () => undoLastToastAction(),
+        7000
+      );
+    }
+
+    function undoLastToastAction() {
+      if (!lastUndoSnapshot) return;
+      const { playerKey, uid, previousMissionId } = lastUndoSnapshot;
+      lastUndoSnapshot = null;
+
+      if (activeToastTimeout) {
+        clearTimeout(activeToastTimeout);
+        activeToastTimeout = null;
+      }
+      const container = document.getElementById("toast-container");
+      if (container) container.innerHTML = "";
+
+      if (playerProfiles[playerKey]) {
+        undoCompletedMissionByUid(uid, previousMissionId, true);
+      }
+    }
+
+    function undoCompletedMissionByUid(uid, restoreMissionId = "", silent = false) {
+      if (!activePlayerKey || !playerProfiles[activePlayerKey]) return;
+      const profile = playerProfiles[activePlayerKey];
+      const history = profile.completedHistory || [];
+      const idx = history.findIndex((item) => item.uid === uid);
+      if (idx === -1) return;
+
+      const [removed] = history.splice(idx, 1);
+      profile.completedHistory = history;
+      profile.points = Math.max(0, (Number(profile.points) || 0) - (Number(removed.points) || POINTS_PER_MISSION));
+
+      const targetId = restoreMissionId || removed.missionId;
+      if (targetId && appConfig.missions.some((m) => m.id === targetId)) {
+        profile.currentMissionId = targetId;
+      }
+      profile.updatedAt = Date.now();
+
+      saveProfilesLocal();
+      syncProfileToFirestore(activePlayerKey);
+      renderPlayScreen(true);
+
+      if (!silent) {
+        showToast(`Reverted "${removed.title}" (-${removed.points || POINTS_PER_MISSION} PTS).`, "info");
+      }
+    }
+
+    function skipOrRerollMission() {
+      JungleAudioEngine.ensureStarted();
+      if (!activePlayerKey || !playerProfiles[activePlayerKey]) return;
+
+      const profile = playerProfiles[activePlayerKey];
+      const currentMission = ensureProfileHasValidMission(profile);
+      if (!currentMission) return;
+
+      const skipped = new Set(profile.skippedIds || []);
+      skipped.add(currentMission.id);
+      profile.skippedIds = Array.from(skipped);
+
+      const nextMission = pickNextMissionForProfile(profile, currentMission.id);
+      if (nextMission) {
+        profile.currentMissionId = nextMission.id;
+      }
+      profile.updatedAt = Date.now();
+
+      saveProfilesLocal();
+      syncProfileToFirestore(activePlayerKey);
+      renderPlayScreen(true);
+      showToast("New mission dealt!", "info", null, 2000);
+    }
 
     // -------------------------------------------------------------------------
-    // 10. HOST HQ PASSCODE MODAL (PASSCODE: 2371)
+    // 7. HOST HQ (PASSCODE 2371): LIVE TALLY, AUDIT, ROSTER, MISSIONS & SHARE
     // -------------------------------------------------------------------------
     function openHostPasscodeModal() {
+      JungleAudioEngine.ensureStarted();
+      const modal = document.getElementById("host-passcode-modal");
       const input = document.getElementById("host-passcode-input");
       const err = document.getElementById("host-passcode-error");
-      input.value = "";
-      err.textContent = "";
-      document.getElementById("host-passcode-modal").classList.remove("hidden");
-      setTimeout(() => input.focus(), 80);
+      if (err) err.textContent = "";
+      if (input) input.value = "";
+      if (modal) modal.classList.remove("hidden");
+      setTimeout(() => {
+        if (input) input.focus();
+      }, 60);
     }
 
     function closeHostPasscodeModal() {
-      document.getElementById("host-passcode-modal").classList.add("hidden");
+      const modal = document.getElementById("host-passcode-modal");
+      if (modal) modal.classList.add("hidden");
     }
 
     function handlePasscodeInput(val) {
-      const cleaned = val.replace(/\D/g, "").slice(0, 4);
-      document.getElementById("host-passcode-input").value = cleaned;
-      document.getElementById("host-passcode-error").textContent = "";
-      if (cleaned.length === 4) {
+      if (String(val || "").trim().length === 4) {
         submitHostPasscode();
       }
     }
 
     function submitHostPasscode() {
-      const val = document.getElementById("host-passcode-input").value;
-      if (val === HOST_PASSCODE) {
+      const input = document.getElementById("host-passcode-input");
+      const err = document.getElementById("host-passcode-error");
+      const card = document.getElementById("host-passcode-card");
+      const entered = input ? input.value.trim() : "";
+
+      if (entered === HOST_PASSCODE) {
         closeHostPasscodeModal();
-        playChime(780, 0.08);
         openHostHQ();
       } else {
-        const card = document.getElementById("host-passcode-card");
-        card.classList.remove("shake-error");
-        void card.offsetWidth;
-        card.classList.add("shake-error");
-        document.getElementById("host-passcode-error").textContent = "Incorrect passcode. Try again.";
-        document.getElementById("host-passcode-input").value = "";
+        if (err) err.textContent = "Incorrect PIN. Try again.";
+        if (card) {
+          card.classList.remove("shake-error");
+          void card.offsetWidth;
+          card.classList.add("shake-error");
+        }
+        if (input) {
+          input.value = "";
+          input.focus();
+        }
       }
     }
 
-    // -------------------------------------------------------------------------
-    // 11. SCREEN 3: HOST HQ (TAB 1: LIVE TALLY & EXPANDABLE TASK AUDIT DEFAULT)
-    // -------------------------------------------------------------------------
     function openHostHQ() {
       document.getElementById("host-roster-textarea").value = appConfig.roster.join("\n");
+      const fbInput = document.getElementById("host-firebase-config-input");
+      if (fbInput && appConfig.firebaseConfig) {
+        fbInput.value = JSON.stringify(appConfig.firebaseConfig, null, 2);
+      }
       updateRosterLineCounter();
       renderHostMissionsList();
       renderLiveTallyList();
@@ -2317,7 +2272,7 @@ const firebaseConfig = {
     }
 
     function exitHostHQ() {
-      if (getActiveProfile()) {
+      if (activePlayerKey && playerProfiles[activePlayerKey]) {
         renderPlayScreen(false);
         showScreen("screen-play");
       } else {
@@ -2326,56 +2281,197 @@ const firebaseConfig = {
       }
     }
 
-    function switchHostTab(tabName) {
-      ["tally", "roster", "missions", "share"].forEach((t) => {
-        const panel = document.getElementById(`host-panel-${t}`);
-        const btn = document.getElementById(`host-tab-btn-${t}`);
-        const isActive = t === tabName;
-        panel.classList.toggle("hidden", !isActive);
-        btn.className = isActive
-          ? "btn-host-bold py-2.5 px-1 rounded-xl text-[11px] sm:text-xs transition bg-amber-400 text-emerald-950"
-          : "btn-host-bold py-2.5 px-1 rounded-xl text-[11px] sm:text-xs transition text-slate-300 hover:text-white";
-      });
-
-      if (tabName === "tally") {
-        renderLiveTallyList();
-      }
+    function hostUnlockDeviceProfile() {
+      activePlayerKey = "";
+      saveActivePlayerKeyLocal();
+      populatePlayerEntryScreen();
+      showScreen("screen-entry");
+      showToast("Device unlocked — ready for a new teammate.", "info");
     }
 
-    // --- TAB 1: AUTOMATIC LIVE TALLY & EXPANDABLE TASK AUDIT ---
-    function getMergedAllPlayersList() {
-      const seenKeys = new Set();
-      const merged = [];
+    function switchHostTab(tabName) {
+      const tabs = ["tally", "roster", "missions", "share"];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`host-tab-btn-${t}`);
+        const panel = document.getElementById(`host-panel-${t}`);
+        const isActive = t === tabName;
+        if (panel) panel.classList.toggle("hidden", !isActive);
+        if (btn) {
+          btn.className = isActive
+            ? "btn-host-bold py-2.5 px-1 rounded-xl text-[11px] sm:text-xs transition bg-amber-400 text-emerald-950"
+            : "btn-host-bold py-2.5 px-1 rounded-xl text-[11px] sm:text-xs transition text-slate-300 hover:text-white";
+        }
+      });
 
-      appConfig.roster.forEach((name, idx) => {
+      if (tabName === "tally") renderLiveTallyList();
+      if (tabName === "missions") renderHostMissionsList();
+    }
+
+    function getMergedAllPlayersList() {
+      const mergedMap = new Map();
+
+      appConfig.roster.forEach((name) => {
         const key = normalizePlayerKey(name);
-        seenKeys.add(key);
-        const prof = playerProfiles[key];
-        const history = prof && Array.isArray(prof.completedHistory) ? prof.completedHistory : [];
-        merged.push({
+        const existing = playerProfiles[key];
+        mergedMap.set(key, {
           key,
-          rosterNum: String(idx + 1).padStart(2, "0"),
-          displayName: prof ? prof.displayName : name,
-          history,
-          points: history.length * 100
+          displayName: existing ? existing.displayName : name,
+          points: existing ? Number(existing.points) || 0 : 0,
+          completedHistory: existing && Array.isArray(existing.completedHistory) ? existing.completedHistory : []
         });
       });
 
       Object.keys(playerProfiles).forEach((key) => {
-        if (seenKeys.has(key)) return;
-        const prof = playerProfiles[key];
-        const history = Array.isArray(prof.completedHistory) ? prof.completedHistory : [];
-        merged.push({
-          key,
-          rosterNum: "EXT",
-          displayName: prof.displayName || key,
-          history,
-          points: history.length * 100
-        });
+        if (!mergedMap.has(key)) {
+          const p = playerProfiles[key];
+          mergedMap.set(key, {
+            key,
+            displayName: p.displayName || key,
+            points: Number(p.points) || 0,
+            completedHistory: Array.isArray(p.completedHistory) ? p.completedHistory : []
+          });
+        }
       });
 
-      merged.sort((a, b) => b.points - a.points || a.displayName.localeCompare(b.displayName));
-      return merged;
+      return Array.from(mergedMap.values()).sort((a, b) => {
+        if (b.points !== a.points) return b.points - a.points;
+        return a.displayName.localeCompare(b.displayName);
+      });
+    }
+
+    function clearTallySearch() {
+      const input = document.getElementById("tally-search-input");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+      renderLiveTallyList();
+    }
+
+    function renderLiveTallyList() {
+      const inputEl = document.getElementById("tally-search-input");
+      const clearBtn = document.getElementById("tally-search-clear-btn");
+      const rawQuery = inputEl ? inputEl.value : "";
+      const query = rawQuery.trim().toLowerCase();
+
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", rawQuery.length === 0);
+      }
+
+      const ranked = getMergedAllPlayersList();
+
+      // Render Top 3 Podium
+      const podiumEl = document.getElementById("top-agents-podium");
+      if (podiumEl) {
+        const medals = ["🥇", "🥈", "🥉"];
+        podiumEl.innerHTML = [0, 1, 2]
+          .map((idx) => {
+            const agent = ranked[idx];
+            if (!agent) {
+              return `<div class="expedition-subcard p-2.5 text-center opacity-50"><div class="text-base">${medals[idx]}</div><div class="text-xs text-slate-400 truncate">—</div></div>`;
+            }
+            return `
+              <div class="expedition-subcard p-2.5 text-center border-amber-400/25">
+                <div class="text-base">${medals[idx]}</div>
+                <div class="text-xs text-white truncate mt-0.5">${escapeHtml(agent.displayName)}</div>
+                <div class="text-[11px] text-amber-300 mt-0.5">${agent.points} PTS</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // Render Filtered Tally List
+      const listEl = document.getElementById("live-tally-list");
+      if (!listEl) return;
+
+      const filtered = query
+        ? ranked.filter((p) => p.displayName.toLowerCase().includes(query))
+        : ranked;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="expedition-subcard p-4 text-center text-xs text-slate-300">
+            No teammates matching "${escapeHtml(rawQuery)}".
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((player) => {
+          const isExpanded = expandedHostPlayerKeys.has(player.key);
+          const taskCount = player.completedHistory.length;
+          const verifiedCount = player.completedHistory.filter((t) => t.verified).length;
+
+          const tasksHtml =
+            taskCount === 0
+              ? `<p class="text-xs text-slate-400 py-2">No tasks marked complete yet.</p>`
+              : player.completedHistory
+                  .map((task) => {
+                    const timeStr = task.completedAt
+                      ? new Date(task.completedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+                      : "";
+                    return `
+                      <div class="rounded-xl bg-black/30 border border-emerald-500/20 p-2.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="text-xs text-white truncate">${escapeHtml(task.title)}</div>
+                          <div class="text-[10px] text-emerald-300/75 mt-0.5">
+                            ${escapeHtml(task.proofType || "PHOTO")} ${timeStr ? `• ${timeStr}` : ""}
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                          <label class="flex items-center gap-1 text-[11px] text-emerald-200 cursor-pointer select-none">
+                            <input
+                              type="checkbox"
+                              ${task.verified ? "checked" : ""}
+                              onchange="toggleHostTaskVerified('${escapeHtml(player.key)}', '${escapeHtml(task.uid)}', this.checked)"
+                              class="accent-emerald-400 w-3.5 h-3.5"
+                            />
+                            <span>Verified</span>
+                          </label>
+                          <button
+                            type="button"
+                            onclick="hostRemoveTaskEntry('${escapeHtml(player.key)}', '${escapeHtml(task.uid)}')"
+                            class="px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-400/30 text-[10px] text-rose-200 hover:bg-rose-500/25"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join("");
+
+          return `
+            <div class="expedition-subcard overflow-hidden">
+              <button
+                type="button"
+                onclick="toggleHostPlayerExpand('${escapeHtml(player.key)}')"
+                class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition"
+              >
+                <div class="min-w-0">
+                  <div class="text-sm text-white truncate">${escapeHtml(player.displayName)}</div>
+                  <div class="text-[11px] text-emerald-300/80">
+                    ${taskCount} ${taskCount === 1 ? "task" : "tasks"} (${verifiedCount} verified)
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-xs text-amber-300">
+                    ${player.points} PTS
+                  </span>
+                  <span class="text-xs text-slate-400 ${isExpanded ? "rotate-180" : ""} transition-transform">▾</span>
+                </div>
+              </button>
+              ${
+                isExpanded
+                  ? `<div class="px-3.5 pb-3 pt-1 border-t border-emerald-500/15 space-y-2">${tasksHtml}</div>`
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
     }
 
     function toggleHostPlayerExpand(playerKey) {
@@ -2387,266 +2483,133 @@ const firebaseConfig = {
       renderLiveTallyList();
     }
 
-    function toggleHostTaskVerified(playerKey, entryUid) {
-      const prof = playerProfiles[playerKey];
-      if (!prof || !Array.isArray(prof.completedHistory)) return;
-      const entry = prof.completedHistory.find((item) => item.uid === entryUid);
+    function toggleHostTaskVerified(playerKey, uid, isChecked) {
+      const profile = playerProfiles[playerKey];
+      if (!profile || !Array.isArray(profile.completedHistory)) return;
+      const entry = profile.completedHistory.find((t) => t.uid === uid);
       if (!entry) return;
-
-      entry.verifiedByHost = !entry.verifiedByHost;
+      entry.verified = Boolean(isChecked);
+      profile.updatedAt = Date.now();
       saveProfilesLocal();
       syncProfileToFirestore(playerKey);
-      playChime(entry.verifiedByHost ? 760 : 480, 0.06);
       renderLiveTallyList();
     }
 
-    function hostRemoveTaskEntry(playerKey, entryUid) {
-      const prof = playerProfiles[playerKey];
-      if (!prof || !Array.isArray(prof.completedHistory)) return;
-      const idx = prof.completedHistory.findIndex((item) => item.uid === entryUid);
+    function hostRemoveTaskEntry(playerKey, uid) {
+      const profile = playerProfiles[playerKey];
+      if (!profile || !Array.isArray(profile.completedHistory)) return;
+      const idx = profile.completedHistory.findIndex((t) => t.uid === uid);
       if (idx === -1) return;
 
-      const [removed] = prof.completedHistory.splice(idx, 1);
-      prof.points = prof.completedHistory.length * 100;
+      const [removed] = profile.completedHistory.splice(idx, 1);
+      profile.points = Math.max(0, (Number(profile.points) || 0) - (Number(removed.points) || POINTS_PER_MISSION));
+      profile.updatedAt = Date.now();
 
       saveProfilesLocal();
       syncProfileToFirestore(playerKey);
-      playChime(400, 0.07);
       renderLiveTallyList();
-      showToast(`Removed "${removed.title}" from ${prof.displayName} (-100 PTS).`, "info");
-    }
-
-    function renderLiveTallyList() {
-      const query = (document.getElementById("tally-search-input").value || "").trim().toLowerCase();
-      const ranked = getMergedAllPlayersList();
-
-      const topThree = ranked.slice(0, 3);
-      const medals = ["🥇", "🥈", "🥉"];
-      document.getElementById("top-agents-podium").innerHTML = topThree
-        .map((agent, rankIdx) => {
-          return `
-            <div class="expedition-subcard border-amber-400/25 p-2.5 text-center">
-              <div class="text-base">${medals[rankIdx]}</div>
-              <div class="text-xs text-white truncate mt-0.5">${escapeHtml(agent.displayName)}</div>
-              <div class="text-[11px] text-amber-400 mt-0.5">${agent.points} PTS</div>
-            </div>
-          `;
-        })
-        .join("");
-
-      const filtered = ranked.filter((item) => {
-        if (!query) return true;
-        return item.displayName.toLowerCase().includes(query) || item.rosterNum.toLowerCase().includes(query);
-      });
-
-      const listEl = document.getElementById("live-tally-list");
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">No teammate matching "${escapeHtml(query)}".</div>`;
-        return;
+      if (activePlayerKey === playerKey) {
+        renderPlayScreen(false);
       }
-
-      listEl.innerHTML = filtered
-        .map((player) => {
-          const isExpanded = expandedHostPlayerKeys.has(player.key);
-          const count = player.history.length;
-          const verifiedCount = player.history.filter((h) => h.verifiedByHost).length;
-
-          let expandedHtml = "";
-          if (isExpanded) {
-            if (count === 0) {
-              expandedHtml = `
-                <div class="mt-3 pt-3 border-t border-emerald-500/15 text-xs text-slate-400 text-center py-2">
-                  No tasks marked completed by ${escapeHtml(player.displayName)} yet.
-                </div>
-              `;
-            } else {
-              const itemsHtml = [...player.history]
-                .reverse()
-                .map((task) => {
-                  const meta = getProofMeta(task.proofType);
-                  return `
-                    <div class="bg-[#0b1914] border ${task.verifiedByHost ? "border-emerald-400/45" : "border-emerald-500/20"} rounded-xl p-3 space-y-2">
-                      <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0">
-                          <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                            <span class="${meta.badgeClass} text-[10px] px-2 py-0.5 rounded-full uppercase">
-                              ${meta.badgeText}
-                            </span>
-                            <span class="text-[11px] text-slate-400">${escapeHtml(task.completedAt || "")}</span>
-                          </div>
-                          <div class="text-xs sm:text-sm text-white">${escapeHtml(task.title)}</div>
-                        </div>
-
-                        <button
-                          type="button"
-                          onclick="hostRemoveTaskEntry('${escapeHtml(player.key)}', '${escapeHtml(task.uid)}')"
-                          class="px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-400/30 text-[11px] text-rose-300 hover:bg-rose-500/25 shrink-0"
-                          title="Void invalid claim"
-                        >
-                          Remove
-                        </button>
-                      </div>
-
-                      <label class="flex items-center gap-2 pt-1.5 border-t border-emerald-500/15 cursor-pointer select-none">
-                        <input
-                          type="checkbox"
-                          ${task.verifiedByHost ? "checked" : ""}
-                          onchange="toggleHostTaskVerified('${escapeHtml(player.key)}', '${escapeHtml(task.uid)}')"
-                          class="w-4 h-4 accent-emerald-500 rounded cursor-pointer"
-                        />
-                        <span class="text-xs ${task.verifiedByHost ? "text-emerald-300" : "text-slate-300"}">
-                          ${task.verifiedByHost ? "✅ Confirmed on WhatsApp" : "Confirmed on WhatsApp"}
-                        </span>
-                      </label>
-                    </div>
-                  `;
-                })
-                .join("");
-
-              expandedHtml = `
-                <div class="mt-3 pt-3 border-t border-emerald-500/15 space-y-2">
-                  ${itemsHtml}
-                </div>
-              `;
-            }
-          }
-
-          return `
-            <div class="expedition-subcard p-3.5 transition">
-              <button
-                type="button"
-                onclick="toggleHostPlayerExpand('${escapeHtml(player.key)}')"
-                class="w-full flex items-center justify-between gap-2 text-left"
-                aria-expanded="${String(isExpanded)}"
-              >
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-xs font-mono text-slate-400">#${escapeHtml(player.rosterNum)}</span>
-                    <span class="text-sm text-white truncate">${escapeHtml(player.displayName)}</span>
-                  </div>
-                  <div class="text-xs text-emerald-300/90 mt-0.5">
-                    ${count} task${count === 1 ? "" : "s"}${count > 0 ? ` (${verifiedCount}/${count} confirmed)` : ""}
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs">
-                    ${player.points} PTS
-                  </span>
-                  <span class="text-emerald-300 text-sm transition-transform duration-150 ${isExpanded ? "rotate-180" : ""}">
-                    ▾
-                  </span>
-                </div>
-              </button>
-              ${expandedHtml}
-            </div>
-          `;
-        })
-        .join("");
+      showToast(`Removed "${removed.title}" from ${profile.displayName}.`, "info");
     }
 
     function copyLeaderboardForWhatsApp() {
-      const ranked = getMergedAllPlayersList().filter((a) => a.points > 0);
-
-      const lines = [
-        `🏆 *UNDERCOVER IN KABINI — LIVE LEADERBOARD*`,
-        `--------------------------------`
-      ];
-
-      if (ranked.length === 0) {
-        lines.push(`No completed missions yet! Drop your first proof in the group and mark it complete! 📸🎥🎙️`);
-      } else {
-        ranked.slice(0, 10).forEach((agent, i) => {
-          const prefix = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`;
-          lines.push(`${prefix} *${agent.displayName}* — ${agent.points} PTS (${agent.history.length} missions)`);
-        });
-      }
-
-      const ok = copyToClipboard(lines.join("\n"));
-      showToast(
-        ok ? "Leaderboard copied! Paste into WhatsApp group." : "Could not copy automatically.",
-        ok ? "success" : "error"
-      );
+      const ranked = getMergedAllPlayersList();
+      const lines = ["🏆 *UNDERCOVER IN KABINI — LIVE STANDINGS* 🏆", ""];
+      ranked.forEach((p, idx) => {
+        const prefix = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `${idx + 1}.`;
+        lines.push(`${prefix} ${p.displayName} — *${p.points} PTS* (${p.completedHistory.length} tasks)`);
+      });
+      copyToClipboard(lines.join("\n"), "Standings copied for WhatsApp!");
     }
 
-    // --- TAB 2: ROSTER SETUP ---
-    function getParsedRosterLines() {
-      const raw = document.getElementById("host-roster-textarea").value || "";
-      return raw
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .filter(Boolean);
-    }
-
+    // Tab 2: Roster Management
     function updateRosterLineCounter() {
-      const lines = getParsedRosterLines();
-      document.getElementById("host-roster-counter").textContent = `${Math.min(lines.length, 29)} / 29 Names`;
+      const textarea = document.getElementById("host-roster-textarea");
+      const counter = document.getElementById("host-roster-counter");
+      if (!textarea || !counter) return;
+      const names = normalizeRoster(textarea.value.split("\n"));
+      counter.textContent = `${names.length} / 29 Names`;
     }
 
     function saveHostRoster() {
-      const lines = getParsedRosterLines();
+      const textarea = document.getElementById("host-roster-textarea");
+      if (!textarea) return;
+      const lines = textarea.value.split("\n");
       appConfig.roster = normalizeRoster(lines);
+      textarea.value = appConfig.roster.join("\n");
+      updateRosterLineCounter();
       saveConfigLocal();
       syncConfigToFirestore();
-      document.getElementById("host-roster-textarea").value = appConfig.roster.join("\n");
-      updateRosterLineCounter();
+      populatePlayerEntryScreen();
       renderLiveTallyList();
-      showToast("29-teammate roster saved & synced!", "success");
+      showToast(`Saved ${appConfig.roster.length} teammates to roster!`, "success");
     }
 
     function resetHostRosterDefault() {
       appConfig.roster = [...DEFAULT_ROSTER];
+      const textarea = document.getElementById("host-roster-textarea");
+      if (textarea) textarea.value = appConfig.roster.join("\n");
+      updateRosterLineCounter();
       saveConfigLocal();
       syncConfigToFirestore();
-      document.getElementById("host-roster-textarea").value = appConfig.roster.join("\n");
-      updateRosterLineCounter();
+      populatePlayerEntryScreen();
       renderLiveTallyList();
-      showToast("Roster reset to Akshaya + Agent 02–29.", "info");
+      showToast("Roster reset to default 29 slots.", "info");
     }
 
-    // --- TAB 3: MISSION DECK EDITOR ---
+    // Tab 3: Mission Deck Editor
     function renderHostMissionsList() {
       const countEl = document.getElementById("host-mission-count");
       const listEl = document.getElementById("host-missions-list");
-      if (!countEl || !listEl) return;
+      if (countEl) countEl.textContent = `${appConfig.missions.length} Missions`;
+      if (!listEl) return;
 
-      countEl.textContent = `${appConfig.missions.length} Missions`;
       listEl.innerHTML = appConfig.missions
         .map((m) => {
-          const meta = getProofMeta(m.proofType);
+          const badge = getProofBadgeMeta(m.proofType);
           return `
-            <div class="expedition-subcard p-3.5 space-y-2">
+            <div class="expedition-subcard p-3 space-y-1.5">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                    <span class="${meta.badgeClass} text-[10px] px-2 py-0.5 rounded-full uppercase">
-                      ${meta.badgeText}
-                    </span>
-                  </div>
-                  <h4 class="text-sm text-white">${escapeHtml(m.title)}</h4>
+                  <span class="${badge.cls} inline-block px-2 py-0.5 rounded-full text-[10px] uppercase mb-1">${badge.label}</span>
+                  <h4 class="text-sm text-white leading-snug">${escapeHtml(m.title)}</h4>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onclick="startEditMission('${escapeHtml(m.id)}')"
-                    class="px-2.5 py-1 rounded-lg bg-white/10 text-xs text-slate-200 hover:bg-white/20"
+                    class="btn-ghost px-2.5 py-1 text-[11px] text-amber-200"
                   >
                     Edit
                   </button>
                   <button
                     type="button"
                     onclick="deleteHostMission('${escapeHtml(m.id)}')"
-                    class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/30 text-xs text-rose-300 hover:bg-rose-500/25"
+                    class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/30 text-[11px] text-rose-200 hover:bg-rose-500/25"
                   >
-                    Del
+                    Delete
                   </button>
                 </div>
               </div>
-              <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(m.desc)}</p>
+              <p class="text-xs text-slate-300/85 leading-relaxed">${escapeHtml(m.desc)}</p>
             </div>
           `;
         })
         .join("");
+    }
+
+    function startEditMission(id) {
+      const mission = appConfig.missions.find((m) => m.id === id);
+      if (!mission) return;
+      document.getElementById("edit-mission-id").value = mission.id;
+      document.getElementById("mission-form-title").value = mission.title;
+      document.getElementById("mission-form-proof").value = mission.proofType || "PHOTO";
+      document.getElementById("mission-form-desc").value = mission.desc;
+      document.getElementById("mission-form-heading").textContent = "Edit Mission";
+      document.getElementById("mission-form-submit-btn").textContent = "Save Changes";
+      document.getElementById("cancel-edit-mission-btn").classList.remove("hidden");
     }
 
     function cancelEditMission() {
@@ -2659,19 +2622,6 @@ const firebaseConfig = {
       document.getElementById("cancel-edit-mission-btn").classList.add("hidden");
     }
 
-    function startEditMission(id) {
-      const m = appConfig.missions.find((item) => item.id === id);
-      if (!m) return;
-      document.getElementById("edit-mission-id").value = m.id;
-      document.getElementById("mission-form-title").value = m.title;
-      document.getElementById("mission-form-proof").value = m.proofType || "PHOTO";
-      document.getElementById("mission-form-desc").value = m.desc;
-      document.getElementById("mission-form-heading").textContent = "Edit Mission";
-      document.getElementById("mission-form-submit-btn").textContent = "Save Changes";
-      document.getElementById("cancel-edit-mission-btn").classList.remove("hidden");
-      document.getElementById("mission-form-title").focus();
-    }
-
     function saveMissionForm() {
       const editId = document.getElementById("edit-mission-id").value.trim();
       const title = document.getElementById("mission-form-title").value.trim();
@@ -2679,16 +2629,16 @@ const firebaseConfig = {
       const desc = document.getElementById("mission-form-desc").value.trim();
 
       if (!title || !desc) {
-        showToast("Please fill in both mission title and instructions.", "error");
+        showToast("Please enter both a mission title and instructions.", "error");
         return;
       }
 
       if (editId) {
         const idx = appConfig.missions.findIndex((m) => m.id === editId);
         if (idx !== -1) {
-          appConfig.missions[idx] = { id: editId, title, proofType, leg: "Any", desc };
+          appConfig.missions[idx] = { ...appConfig.missions[idx], title, proofType, desc };
         }
-        showToast("Mission updated & synced!", "success");
+        showToast("Mission updated!", "success");
       } else {
         appConfig.missions.unshift({
           id: `custom_${Date.now()}`,
@@ -2697,7 +2647,7 @@ const firebaseConfig = {
           leg: "Any",
           desc
         });
-        showToast("New mission added to deck & synced!", "success");
+        showToast("New mission added to deck!", "success");
       }
 
       cancelEditMission();
@@ -2707,45 +2657,106 @@ const firebaseConfig = {
     }
 
     function deleteHostMission(id) {
-      if (appConfig.missions.length <= 2) {
-        showToast("Keep at least 2 missions in the deck!", "error");
+      if (appConfig.missions.length <= 1) {
+        showToast("At least 1 mission must remain in the deck.", "error");
         return;
-      }
-      if (document.getElementById("edit-mission-id").value === id) {
-        cancelEditMission();
       }
       appConfig.missions = appConfig.missions.filter((m) => m.id !== id);
       saveConfigLocal();
       syncConfigToFirestore();
       renderHostMissionsList();
-      showToast("Mission deleted & synced.", "info");
+      showToast("Mission removed.", "info");
     }
 
     function restoreDefault24Missions() {
-      cancelEditMission();
       appConfig.missions = [...DEFAULT_MISSIONS];
+      cancelEditMission();
       saveConfigLocal();
       syncConfigToFirestore();
       renderHostMissionsList();
-      showToast("Restored all 24 Visual & Audio missions.", "success");
+      showToast("Restored all 24 default missions.", "success");
     }
 
-    // --- TAB 4: SHARE TRIP LINK (#cfg=...) ---
-    function copyToClipboard(text) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      let ok = false;
+    // Tab 4: Firebase Config & Share Link Generator
+    function parseFirebaseConfigText(rawText) {
+      const cleaned = String(rawText || "").trim();
+      if (!cleaned) return null;
+      const firstBrace = cleaned.indexOf("{");
+      const lastBrace = cleaned.lastIndexOf("}");
+      if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) return null;
+      const objSlice = cleaned.slice(firstBrace, lastBrace + 1);
+
       try {
-        ok = document.execCommand("copy");
+        return JSON.parse(objSlice);
       } catch (_) {
-        ok = false;
+        const jsonified = objSlice
+          .replace(/,\s*([}\]])/g, "$1")
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+        try {
+          return JSON.parse(jsonified);
+        } catch (__) {
+          return null;
+        }
       }
-      textarea.remove();
-      return ok;
+    }
+
+    function saveHostFirebaseConfig() {
+      const input = document.getElementById("host-firebase-config-input");
+      const parsed = parseFirebaseConfigText(input ? input.value : "");
+      if (!parsed || !parsed.apiKey || !parsed.projectId) {
+        showToast("Invalid config — include at least apiKey and projectId.", "error");
+        return;
+      }
+
+      appConfig.firebaseConfig = {
+        apiKey: String(parsed.apiKey).trim(),
+        authDomain: String(parsed.authDomain || `${parsed.projectId}.firebaseapp.com`).trim(),
+        projectId: String(parsed.projectId).trim(),
+        storageBucket: String(parsed.storageBucket || "").trim(),
+        messagingSenderId: String(parsed.messagingSenderId || "").trim(),
+        appId: String(parsed.appId || "").trim()
+      };
+
+      saveConfigLocal();
+      firebaseAppInstance = null;
+      initFirebaseSync();
+      showToast("Firebase config saved! Re-generate your Share Link so friends get it.", "success");
+    }
+
+    function clearHostFirebaseConfig() {
+      appConfig.firebaseConfig = null;
+      const input = document.getElementById("host-firebase-config-input");
+      if (input) input.value = "";
+      saveConfigLocal();
+      updateSyncIndicators(false, "Cleared — Local Only");
+      showToast("Cloud sync config cleared.", "info");
+    }
+
+    function copyToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast(successMsg, "success"))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg, "success");
+      } catch (_) {
+        showToast("Copy failed — please copy the link manually below.", "error");
+      }
+      document.body.removeChild(ta);
     }
 
     function generateAndCopyTripLink() {
@@ -2760,13 +2771,14 @@ const firebaseConfig = {
         }))
       };
 
+      const activeFb = resolveFirebaseConfig();
+      if (activeFb && activeFb.apiKey && activeFb.projectId) {
+        compactPayload.fb = activeFb;
+      }
+
       const encoded = encodeConfigToHash(compactPayload);
       const baseUrl = window.location.href.split("#")[0];
       const shareUrl = `${baseUrl}#cfg=${encoded}`;
-
-      try {
-        window.history.replaceState(null, "", `#cfg=${encoded}`);
-      } catch (_) {}
 
       const box = document.getElementById("share-link-box");
       if (box) {
@@ -2774,31 +2786,30 @@ const firebaseConfig = {
         box.classList.remove("hidden");
       }
 
-      const copied = copyToClipboard(shareUrl);
-      showToast(
-        copied
-          ? "Trip link generated & copied! Paste into WhatsApp."
-          : "Trip link generated below — tap and copy it.",
-        copied ? "success" : "info"
-      );
+      copyToClipboard(shareUrl, "Shareable trip link copied!");
     }
 
     // -------------------------------------------------------------------------
-    // 12. EXPOSE HANDLERS TO WINDOW & BOOTSTRAP ON LOAD
+    // 8. EXPOSE HANDLERS GLOBALLY & BOOTSTRAP APP
     // -------------------------------------------------------------------------
     Object.assign(window, {
       JungleAudioEngine,
-      dismissWelcomeCelebration,
-      switchPlayer,
-      hostUnlockDeviceProfile,
-      openHostPasscodeModal,
       startPlaying,
+      dismissWelcomeCelebration,
       markMissionCompleted,
+      undoLastToastAction,
+      undoCompletedMissionByUid,
       skipOrRerollMission,
       toggleCompletedDrawer,
-      undoCompletedMissionByUid,
+      openHostPasscodeModal,
+      closeHostPasscodeModal,
+      handlePasscodeInput,
+      submitHostPasscode,
       exitHostHQ,
+      hostUnlockDeviceProfile,
       switchHostTab,
+      renderLiveTallyList,
+      clearTallySearch,
       toggleHostPlayerExpand,
       toggleHostTaskVerified,
       hostRemoveTaskEntry,
@@ -2811,43 +2822,24 @@ const firebaseConfig = {
       startEditMission,
       deleteHostMission,
       restoreDefault24Missions,
-      generateAndCopyTripLink,
-      closeHostPasscodeModal,
-      handlePasscodeInput,
-      submitHostPasscode
+      saveHostFirebaseConfig,
+      clearHostFirebaseConfig,
+      generateAndCopyTripLink
     });
 
-    window.addEventListener("DOMContentLoaded", () => {
-      JungleAudioEngine.loadPrefs();
-      loadAllLocalState();
-      populatePlayerEntryScreen();
+    // Initialize on load
+    loadAllLocalState();
+    JungleAudioEngine.attachAutoGestureUnlock();
+    populatePlayerEntryScreen();
 
-      const activeProf = getActiveProfile();
-      if (activeProf) {
-        ensureProfileHasValidMission(activeProf);
-        renderPlayScreen(false);
-        showScreen("screen-play");
-      } else {
-        showScreen("screen-entry");
-      }
+    if (activePlayerKey && playerProfiles[activePlayerKey]) {
+      renderPlayScreen(false);
+      showScreen("screen-play");
+    } else {
+      showScreen("screen-entry");
+    }
 
-      // Attempt immediate start & unlock calming jungle ambience on any homescreen touch/click
-      JungleAudioEngine.ensureStarted();
-      const unlockAudioOnFirstGesture = () => {
-        JungleAudioEngine.unlockFromGesture();
-        if (JungleAudioEngine.ctx && JungleAudioEngine.ctx.state === "running") {
-          ["pointerdown", "touchstart", "mousedown", "click", "keydown"].forEach((evt) => {
-            window.removeEventListener(evt, unlockAudioOnFirstGesture, true);
-          });
-        }
-      };
-      ["pointerdown", "touchstart", "mousedown", "click", "keydown"].forEach((evt) => {
-        window.addEventListener(evt, unlockAudioOnFirstGesture, { capture: true, passive: true });
-      });
-
-      // Initialize real-time Firebase sync (falls back cleanly to offline cache)
-      initFirebaseSync();
-    });
+    initFirebaseSync();
   </script>
 </body>
 </html>
