@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undercover in Kabini — Secret Team Missions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Space+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canopy-deep: #061510;
+      --bg-moss-floor: #0c231b;
+      --bg-fern-card: #112e24;
+      --bg-leaf-elevated: #163b2e;
+      --accent-emerald: #10b981;
+      --accent-mint: #6ee7b7;
+      --accent-sage: #a7f3d0;
+      --accent-lime: #a3e635;
+      --accent-gold: #f59e0b;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      background-color: #061510;
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(16, 185, 129, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(163, 230, 53, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 58%, rgba(20, 83, 45, 0.28), transparent 62%),
+        radial-gradient(circle at 82% 90%, rgba(245, 158, 11, 0.13), transparent 46%);
+      color: #f4fbf7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Keep general text airy and light, while allowing bold action buttons */
+    h1, h2, h3, h4, p, span, input, select, textarea, label, option {
+      font-weight: 300;
+    }
+
+    /* Distinctive Brand Lockup Font ("Undercover in Kabini") */
+    .font-brand-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700 !important;
+      letter-spacing: 0.04em;
+    }
+
+    .font-brand-sub {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 500 !important;
+      letter-spacing: 0.22em;
+    }
+
+    /* Storybook Display Typography for Card Headings */
+    .font-storybook {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 400 !important;
+      letter-spacing: -0.01em;
+    }
+
+    /* Subtle, Distinct Botanical Metadata Labels */
+    .subtle-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 400 !important;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #86efac;
+      opacity: 0.85;
+    }
+
+    .subtle-label-warm {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 400 !important;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #fde68a;
+      opacity: 0.9;
+    }
+
+    /* Translucent Green Surfaces so Background Fireflies Glow Through */
+    .expedition-card {
+      background: linear-gradient(165deg, rgba(16, 46, 35, 0.36) 0%, rgba(9, 28, 21, 0.44) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      border-radius: 1.35rem;
+      box-shadow:
+        0 18px 40px -16px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(167, 243, 208, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .home-floating-panel {
+      background: linear-gradient(180deg, rgba(10, 32, 24, 0.30) 0%, rgba(6, 21, 16, 0.48) 100%);
+      border: 1px solid rgba(110, 231, 183, 0.22);
+      border-radius: 1.5rem;
+      box-shadow:
+        0 18px 42px -12px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(167, 243, 208, 0.14);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+
+    .expedition-subcard {
+      background-color: rgba(7, 24, 18, 0.36);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+      border-radius: 1rem;
+    }
+
+    /* Distinct Task Prompt Block */
+    .task-prompt-box {
+      background: linear-gradient(135deg, rgba(6, 26, 19, 0.44) 0%, rgba(12, 42, 31, 0.36) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-left: 3px solid rgba(52, 211, 153, 0.72);
+      border-radius: 0.95rem;
+    }
+
+    /* Distinct WhatsApp Instruction Callout Block */
+    .whatsapp-callout-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.11) 0%, rgba(16, 185, 129, 0.08) 100%);
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      border-radius: 1rem;
+      color: #fef3c7;
+    }
+
+    /* Primary Amber Gold CTA (Bold Action Text) */
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 55%, #fcd34d 100%);
+      color: #052e16;
+      font-weight: 700 !important;
+      border-radius: 1rem;
+      box-shadow: 0 12px 26px -8px rgba(245, 158, 11, 0.48);
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-gold span {
+      font-weight: 700 !important;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 14px 30px -6px rgba(251, 191, 36, 0.58);
+    }
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    /* Bold Host HQ Button Utility */
+    .btn-host-bold {
+      font-weight: 600 !important;
+    }
+
+    /* Secondary Emerald Outline CTA */
+    .btn-emerald-outline {
+      background-color: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      color: #a7f3d0;
+      font-weight: 400;
+      border-radius: 1rem;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn-emerald-outline:hover {
+      background-color: rgba(16, 185, 129, 0.20);
+    }
+    .btn-emerald-outline:active {
+      transform: scale(0.98);
+    }
+
+    /* Subtle Ghost Button */
+    .btn-ghost {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(167, 243, 208, 0.18);
+      border-radius: 0.9rem;
+      font-weight: 400;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+    .btn-ghost:hover {
+      background-color: rgba(52, 211, 153, 0.14);
+    }
+    .btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    /* Form Controls */
+    .forest-input {
+      width: 100%;
+      background-color: rgba(7, 25, 19, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      color: #f4fbf7;
+      font-weight: 400 !important;
+      border-radius: 0.9rem;
+      padding: 0.78rem 0.95rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .forest-input:focus {
+      border-color: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
+    }
+
+    /* Proof Type Pills */
+    .badge-photo {
+      background-color: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.40);
+    }
+    .badge-video {
+      background-color: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.40);
+    }
+    .badge-voice {
+      background-color: rgba(45, 212, 191, 0.16);
+      color: #99f6e4;
+      border: 1px solid rgba(45, 212, 191, 0.40);
+    }
+
+    /* Living Jungle Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.24s ease-out forwards;
+    }
+
+    @keyframes cardDeal {
+      0% { opacity: 0.35; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-card-deal {
+      animation: cardDeal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes canopySway {
+      0%, 100% { transform: rotate(-1.1deg) translateY(0px); }
+      50% { transform: rotate(1.1deg) translateY(-2px); }
+    }
+    .animate-canopy-sway {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: canopySway 5.5s ease-in-out infinite;
+    }
+
+    @keyframes canopySwayAlt {
+      0%, 100% { transform: rotate(1deg) translateY(0px); }
+      50% { transform: rotate(-1deg) translateY(-1.5px); }
+    }
+    .animate-canopy-sway-alt {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: canopySwayAlt 6.4s ease-in-out infinite;
+    }
+
+    @keyframes windowLanternGlow {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+    .animate-lantern-glow {
+      animation: windowLanternGlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes foxTailWag {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(6deg); }
+    }
+    .animate-fox-tail {
+      transform-box: fill-box;
+      transform-origin: right center;
+      animation: foxTailWag 2.8s ease-in-out infinite;
+    }
+
+    @keyframes crestFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.04); }
+    }
+    .animate-crest-float {
+      animation: crestFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.95); }
+      50% { opacity: 0.75; transform: scale(1.08); }
+    }
+    .animate-aura-pulse {
+      animation: auraPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes fireflyGlow {
+      0%, 100% { opacity: 0.25; transform: translate(0, 0) scale(0.85); }
+      40% { opacity: 1; transform: translate(10px, -14px) scale(1.25); }
+      75% { opacity: 0.55; transform: translate(-8px, -24px) scale(1.0); }
+    }
+    .firefly-dot {
+      box-shadow: 0 0 12px 3px rgba(190, 242, 100, 0.45);
+      animation: fireflyGlow 5.4s ease-in-out infinite;
+    }
+
+    @keyframes welcomePop {
+      0% { opacity: 0; transform: scale(0.82) translateY(18px); }
+      65% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-welcome-pop {
+      animation: welcomePop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes leafShower {
+      0% { opacity: 0; transform: translateY(-20px) rotate(0deg) scale(0.8); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(160px) rotate(220deg) scale(1.05); }
+    }
+    .welcome-leaf-particle {
+      animation: leafShower 2.2s ease-out forwards;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake-error {
+      animation: shakeError 0.34s ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
+
+  <!-- Ambient Glowing Fireflies Layer (Hovers softly over the treehouse scene & translucent name card) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-20" aria-hidden="true">
+    <span class="firefly-dot absolute top-[12%] left-[14%] w-2 h-2 rounded-full bg-lime-300" style="animation-delay: 0s;"></span>
+    <span class="firefly-dot absolute top-[22%] right-[16%] w-2.5 h-2.5 rounded-full bg-amber-300" style="animation-delay: 1.2s;"></span>
+    <span class="firefly-dot absolute top-[36%] left-[24%] w-2 h-2 rounded-full bg-emerald-300" style="animation-delay: 2.1s;"></span>
+    <span class="firefly-dot absolute top-[45%] right-[22%] w-2.5 h-2.5 rounded-full bg-lime-200" style="animation-delay: 0.7s;"></span>
+    <span class="firefly-dot absolute top-[58%] left-[16%] w-2.5 h-2.5 rounded-full bg-amber-200" style="animation-delay: 2.9s;"></span>
+    <span class="firefly-dot absolute top-[66%] right-[26%] w-2 h-2 rounded-full bg-lime-300" style="animation-delay: 1.6s;"></span>
+    <span class="firefly-dot absolute top-[76%] left-[36%] w-2.5 h-2.5 rounded-full bg-amber-300" style="animation-delay: 1.9s;"></span>
+    <span class="firefly-dot absolute top-[82%] right-[18%] w-2 h-2 rounded-full bg-emerald-200" style="animation-delay: 3.4s;"></span>
+    <span class="firefly-dot absolute top-[89%] left-[20%] w-2 h-2 rounded-full bg-lime-300" style="animation-delay: 2.3s;"></span>
+  </div>
+
+  <!-- Celebratory Login Welcome Overlay (Stays on until player taps "Let's Go") -->
+  <div id="welcome-celebration-overlay" class="hidden fixed inset-0 z-50 bg-[#05120d]/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="animate-welcome-pop relative w-full max-w-sm rounded-3xl bg-gradient-to-b from-[#174434]/95 via-[#0f2e24]/95 to-[#091e17]/95 border border-emerald-400/40 p-7 text-center shadow-[0_28px_70px_rgba(0,0,0,0.85)] overflow-hidden">
+      <div id="welcome-particles-layer" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"></div>
+
+      <div class="relative z-10 space-y-5">
+        <span class="subtle-label inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30">
+          🌿 Canopy Dossier Unlocked
+        </span>
+
+        <div class="relative mx-auto w-24 h-24 flex items-center justify-center">
+          <div class="animate-aura-pulse absolute inset-0 rounded-full bg-gradient-to-tr from-emerald-400/30 via-lime-300/20 to-amber-300/30 blur-md"></div>
+          <div class="animate-crest-float relative w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500/25 via-lime-400/15 to-amber-400/20 border border-emerald-300/40 flex items-center justify-center shadow-lg">
+            <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="26" fill="#0d3326" stroke="#34d399" stroke-width="2" />
+              <path d="M16 38C18 24 28 16 32 14C36 16 46 24 48 38C40 35 24 35 16 38Z" fill="#10b981" />
+              <path d="M21 35C23 24 29 19 32 17C35 19 41 24 43 35C37 33 27 33 21 35Z" fill="#6ee7b7" />
+              <circle cx="25" cy="41" r="5.5" fill="#061510" stroke="#fbbf24" stroke-width="2.2" />
+              <circle cx="39" cy="41" r="5.5" fill="#061510" stroke="#fbbf24" stroke-width="2.2" />
+              <path d="M30.5 41H33.5" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="23.5" cy="39.5" r="1.2" fill="#fde68a" />
+              <circle cx="37.5" cy="39.5" r="1.2" fill="#fde68a" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <h2 class="font-storybook text-2xl sm:text-3xl text-white leading-snug">
+            Welcome, Agent <span id="welcome-agent-name" class="text-emerald-300">Akshaya</span>!
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100/80">
+            Your secret mission awaits in the Kabini canopy.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="dismissWelcomeCelebration()"
+          class="btn-gold w-full py-3.5 px-4 text-sm tracking-wide"
+        >
+          Let's Go →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Toast Notification Container (Supports 7-Second Immediate Undo) -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Main Responsive Mobile-First Container -->
+  <div id="app-shell" class="relative z-10 max-w-lg mx-auto h-[100dvh] overflow-hidden flex flex-col px-4 pt-4 pb-6">
+
+    <!-- Unified Brand Lockup Header (No Local Mode Pill) -->
+    <header class="relative z-10 mb-4 pb-3.5 border-b border-emerald-400/20 flex items-center justify-between gap-2 shrink-0">
+      <!-- Cohesive Emblem + Custom Typography Unit for "Undercover in Kabini" -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/30 via-teal-600/20 to-amber-400/25 border border-amber-300/40 flex items-center justify-center shrink-0 shadow-[0_6px_20px_-6px_rgba(251,191,36,0.35)]">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Undercover in Kabini Emblem">
+            <circle cx="32" cy="23" r="13" fill="#fbbf24" fill-opacity="0.30" />
+            <path d="M11 34C13 19 24 11 32 9C40 11 51 19 53 34C43 30 21 30 11 34Z" fill="#10b981" />
+            <path d="M17 32C19 20 26 14 32 12C38 14 45 20 47 32C39 29 25 29 17 32Z" fill="#34d399" />
+            <circle cx="24.5" cy="41.5" r="6.8" fill="#061510" stroke="#fbbf24" stroke-width="2.5" />
+            <circle cx="39.5" cy="41.5" r="6.8" fill="#061510" stroke="#fbbf24" stroke-width="2.5" />
+            <path d="M31.2 41.5H32.8" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M22 39.2C22.8 38.2 24 38 25 38.4" stroke="#a7f3d0" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M37 39.2C37.8 38.2 39 38 40 38.4" stroke="#a7f3d0" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="min-w-0 leading-none">
+          <h1 class="font-brand-title text-lg sm:text-[1.35rem] bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent truncate">
+            Undercover
+          </h1>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span class="h-[1px] w-3 bg-emerald-400/50 shrink-0"></span>
+            <span class="font-brand-sub text-[10px] sm:text-[11px] text-emerald-200/90 uppercase truncate">
+              in Kabini
+            </span>
+            <span class="h-[1px] w-3 bg-emerald-400/50 shrink-0"></span>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="openHostPasscodeModal()"
+        class="btn-ghost btn-host-bold px-3 py-2 text-xs text-amber-300 border-amber-400/35 flex items-center gap-1.5 shrink-0"
+      >
+        <span>🛡️</span>
+        <span>Host HQ</span>
+      </button>
+    </header>
+
+    <!-- =====================================================================
+         SCREEN 1: FULL-SCREEN WOODLAND TREEHOUSE & FLOATING NAME CARD
+         ===================================================================== -->
+    <main id="screen-entry" class="flex-1 flex flex-col justify-end pb-9 sm:pb-14 overflow-hidden">
+      <!-- Full-Viewport Animated Kabini Woodland Treehouse Backdrop -->
+      <div
+        onclick="JungleAudioEngine.ensureStarted()"
+        class="fixed inset-0 w-full h-[100dvh] z-0 bg-gradient-to-b from-[#081c15] via-[#0e2e23] to-[#071812] overflow-hidden"
+      >
+        <svg
+          viewBox="0 0 420 640"
+          preserveAspectRatio="xMidYMid slice"
+          style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Kabini Storybook Woodland Treehouse"
+        >
+          <defs>
+            <radialGradient id="sunGlow" cx="38%" cy="32%" r="54%">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.34" />
+              <stop offset="55%" stop-color="#34d399" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#081c15" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="barkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5c3d2e" />
+              <stop offset="50%" stop-color="#7c533e" />
+              <stop offset="100%" stop-color="#472d20" />
+            </linearGradient>
+            <linearGradient id="meadowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#15803d" />
+              <stop offset="48%" stop-color="#0f3d28" />
+              <stop offset="100%" stop-color="#061510" />
+            </linearGradient>
+          </defs>
+
+          <!-- Soft Warm Canopy Sunbeam Backdrop -->
+          <ellipse cx="165" cy="215" rx="190" ry="150" fill="url(#sunGlow)" />
+
+          <!-- Distant Layered Misty Forest Hills -->
+          <path d="M-20 405 Q105 348 220 392 T440 375 L440 650 L-20 650 Z" fill="#134e3a" opacity="0.58" />
+          <path d="M-20 428 Q145 385 280 422 T440 408 L440 650 L-20 650 Z" fill="url(#meadowGrad)" />
+
+          <!-- Back Layer Canopy Foliage (Framed inside narrow-phone safe zone x=75..345) -->
+          <g class="animate-canopy-sway-alt">
+            <circle cx="105" cy="145" r="46" fill="#064e3b" />
+            <circle cx="168" cy="122" r="54" fill="#065f46" />
+            <circle cx="240" cy="116" r="58" fill="#047857" />
+            <circle cx="308" cy="128" r="52" fill="#065f46" />
+            <circle cx="352" cy="154" r="44" fill="#064e3b" />
+
+            <!-- Hanging Woodland Vines -->
+            <path d="M126 186 Q121 224 128 262" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+            <circle cx="128" cy="264" r="3.2" fill="#6ee7b7" opacity="0.78" />
+            <path d="M182 178 Q187 218 180 254" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" opacity="0.62" />
+            <circle cx="180" cy="256" r="3" fill="#a7f3d0" opacity="0.72" />
+          </g>
+
+          <!-- Grand Storybook Tree Trunk & Sweeping Roots -->
+          <path d="M236 138 C244 232 236 324 192 414 C156 462 114 494 74 532 L440 532 L440 138 Z" fill="url(#barkGrad)" />
+
+          <!-- Sweeping Upper Branches -->
+          <path d="M248 188 C202 158 148 144 96 146" stroke="#6b4634" stroke-width="15" stroke-linecap="round" />
+          <path d="M262 162 C230 130 192 114 150 108" stroke="#5c3d2e" stroke-width="12" stroke-linecap="round" />
+          <path d="M242 228 C196 212 154 214 118 230" stroke="#6b4634" stroke-width="11" stroke-linecap="round" />
+          <path d="M236 276 C198 268 168 272 144 286" stroke="#5c3d2e" stroke-width="8" stroke-linecap="round" />
+
+          <!-- Foreground Sunlit Canopy Clusters -->
+          <g class="animate-canopy-sway">
+            <circle cx="132" cy="148" r="42" fill="#10b981" opacity="0.9" />
+            <circle cx="204" cy="136" r="48" fill="#34d399" opacity="0.78" />
+            <circle cx="276" cy="142" r="46" fill="#10b981" opacity="0.88" />
+            <circle cx="332" cy="160" r="38" fill="#059669" opacity="0.92" />
+            <circle cx="96" cy="164" r="32" fill="#65a30d" opacity="0.65" />
+            <circle cx="184" cy="158" r="30" fill="#84cc16" opacity="0.56" />
+            <circle cx="248" cy="160" r="28" fill="#a3e635" opacity="0.46" />
+          </g>
+
+          <!-- Detailed Bark Grain & Lush Moss Cushions -->
+          <path d="M268 198 C266 266 260 336 236 410" stroke="#472d20" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M292 222 C290 292 286 358 274 438" stroke="#472d20" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M224 344 C208 386 182 426 146 468" stroke="#472d20" stroke-width="3.2" stroke-linecap="round" />
+          <ellipse cx="250" cy="252" rx="18" ry="7.5" fill="#4d7c0f" opacity="0.88" />
+          <ellipse cx="212" cy="390" rx="22" ry="8" fill="#65a30d" opacity="0.86" />
+          <ellipse cx="144" cy="456" rx="24" ry="8" fill="#4d7c0f" opacity="0.82" />
+
+          <!-- Cozy Round Glowing Treehouse Windows (Upper, Middle & Attic Nook) -->
+          <g class="animate-lantern-glow">
+            <circle cx="304" cy="228" r="20" fill="#3f271c" stroke="#855a44" stroke-width="3.6" />
+            <circle cx="304" cy="228" r="15.2" fill="#fef08a" opacity="0.92" />
+            <path d="M304 212.8V243.2M288.8 228H319.2" stroke="#5c3d2e" stroke-width="2.6" />
+
+            <circle cx="294" cy="296" r="18" fill="#3f271c" stroke="#855a44" stroke-width="3.2" />
+            <circle cx="294" cy="296" r="13.5" fill="#fde047" opacity="0.86" />
+            <path d="M294 282.5V309.5M280.5 296H307.5" stroke="#5c3d2e" stroke-width="2.4" />
+
+            <circle cx="312" cy="360" r="15" fill="#3f271c" stroke="#855a44" stroke-width="2.8" />
+            <circle cx="312" cy="360" r="11" fill="#fef08a" opacity="0.82" />
+            <path d="M312 349V371M301 360H323" stroke="#5c3d2e" stroke-width="2" />
+          </g>
+
+          <!-- Golden Shelf Mushrooms & Woodland Toadstools -->
+          <path d="M262 260 C262 250 292 250 292 260 Z" fill="#f59e0b" />
+          <path d="M312 268 C312 258 344 258 344 268 Z" fill="#fbbf24" />
+          <path d="M270 330 C270 321 298 321 298 330 Z" fill="#f59e0b" />
+
+          <rect x="224" y="224" width="3.5" height="13" rx="1.7" fill="#fef3c7" />
+          <path d="M217 225 C217 215 234 215 234 225 Z" fill="#f87171" />
+          <rect x="236" y="230" width="3" height="11" rx="1.5" fill="#fef3c7" />
+          <path d="M230 231 C230 222 244 222 244 231 Z" fill="#fb7185" />
+
+          <!-- Fox 1: Curious Fox Exploring Lower Roots (with animated tail) -->
+          <g transform="translate(114, 412)">
+            <g class="animate-fox-tail">
+              <path d="M4 22 C-12 17 -16 28 -2 31 C4 32 9 28 9 24 Z" fill="#ea580c" />
+              <path d="M-13 23 C-15 26 -11 29 -7 30 L-7 23 Z" fill="#fff7ed" />
+            </g>
+            <ellipse cx="20" cy="23" rx="15" ry="9" fill="#f97316" />
+            <rect x="11" y="29" width="3.5" height="11" rx="1.7" fill="#7c2d12" />
+            <rect x="25" y="29" width="3.5" height="11" rx="1.7" fill="#7c2d12" />
+            <circle cx="34" cy="16" r="9" fill="#f97316" />
+            <polygon points="28,9 30,-1 35,9" fill="#ea580c" />
+            <polygon points="35,9 40,-1 42,10" fill="#ea580c" />
+            <path d="M34 17 L44 18.5 L36 23.5 Z" fill="#fff7ed" />
+            <circle cx="37.5" cy="15" r="1.4" fill="#1c1917" />
+            <circle cx="44" cy="18.5" r="1.5" fill="#1c1917" />
+          </g>
+
+          <!-- Fox 2: Perched on Middle Root Ledge -->
+          <g transform="translate(194, 344) scale(0.95)">
+            <ellipse cx="16" cy="20" rx="11.5" ry="8" fill="#ea580c" />
+            <rect x="10" y="26" width="3.2" height="10" rx="1.6" fill="#7c2d12" />
+            <rect x="20" y="26" width="3.2" height="10" rx="1.6" fill="#7c2d12" />
+            <circle cx="13" cy="12" r="7.8" fill="#f97316" />
+            <polygon points="7,6 8,-1 12,5" fill="#c2410c" />
+            <polygon points="14,5 18,-1 20,6" fill="#c2410c" />
+            <path d="M5 13 L13 12 L11 17.5 Z" fill="#fff7ed" />
+            <circle cx="9.8" cy="11" r="1.3" fill="#1c1917" />
+          </g>
+
+          <!-- Fox 3: Peeking from Upper Branch Fork -->
+          <g transform="translate(204, 274) scale(0.86)">
+            <ellipse cx="16" cy="20" rx="10.5" ry="7.2" fill="#f97316" />
+            <circle cx="13" cy="12" r="7.5" fill="#fb923c" />
+            <polygon points="7,6 8,-1 12,5" fill="#ea580c" />
+            <polygon points="14,5 18,-1 20,6" fill="#ea580c" />
+            <path d="M5 13 L13 12 L11 17 Z" fill="#fff7ed" />
+            <circle cx="9.8" cy="11" r="1.3" fill="#1c1917" />
+          </g>
+
+          <!-- Purple Wildflowers & Ferns in Foreground -->
+          <g opacity="0.92">
+            <path d="M186 476 L188 452 M194 476 L196 446 M202 476 L203 454" stroke="#4ade80" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="188" cy="451" r="3.6" fill="#c084fc" />
+            <circle cx="196" cy="445" r="4.2" fill="#a855f7" />
+            <circle cx="203" cy="453" r="3.4" fill="#d8b4fe" />
+          </g>
+
+          <!-- Subtle Grounding Vignette at Top & Bottom -->
+          <rect x="0" y="0" width="420" height="80" fill="#061510" opacity="0.32" />
+          <rect x="0" y="480" width="420" height="160" fill="#061510" opacity="0.28" />
+        </svg>
+      </div>
+
+      <!-- Translucent Floating Name Card Overlay (Static, positioned slightly higher) -->
+      <div class="relative z-10 home-floating-panel p-5 sm:p-6 space-y-4 shrink-0">
+        <div class="space-y-1">
+          <h2 class="font-storybook text-2xl sm:text-3xl text-white leading-tight drop-shadow-sm">
+            Step Into the Canopy
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100/85">
+            Select your name to begin your secret missions.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label for="player-select" class="subtle-label block mb-1.5">
+              Agent Name
+            </label>
+            <select
+              id="player-select"
+              onchange="JungleAudioEngine.ensureStarted()"
+              onfocus="JungleAudioEngine.ensureStarted()"
+              class="forest-input text-sm sm:text-base cursor-pointer bg-[#071913]/55 backdrop-blur-sm"
+            >
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <button
+            type="button"
+            onclick="startPlaying()"
+            class="btn-gold w-full py-4 px-5 text-sm sm:text-base tracking-wide flex items-center justify-center gap-2"
+          >
+            <span>🌿</span>
+            <span>Start Playing</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         SCREEN 2: ACTIVE PLAYER MISSION DECK & COMPLETED MISSIONS
+         ===================================================================== -->
+    <main id="screen-play" class="relative z-10 hidden flex-1 space-y-4">
+      <!-- Clean Agent Greeting & Points Header -->
+      <div class="expedition-card px-4 py-3.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h2 id="active-player-name" class="font-storybook text-lg sm:text-xl text-white truncate">
+            Welcome, Agent
+          </h2>
+        </div>
+
+        <span id="active-player-points" class="px-3.5 py-1 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-300 text-sm shrink-0">
+          0 PTS
+        </span>
+      </div>
+
+      <!-- Current Mission Card -->
+      <div id="active-mission-card" class="expedition-card p-5 sm:p-6 border-emerald-400/35 space-y-4">
+        <!-- Proof Format Badge (No Bus/Resort tags) -->
+        <div>
+          <span id="mission-proof-badge" class="badge-photo inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs tracking-wide uppercase">
+            📸 PHOTO PROOF
+          </span>
+        </div>
+
+        <!-- Distinct Task Block -->
+        <div class="space-y-2.5">
+          <h3 id="mission-title" class="font-storybook text-2xl text-white leading-snug">
+            Window Seat Cinema
+          </h3>
+          <p id="mission-desc" class="task-prompt-box text-sm sm:text-base text-emerald-50/90 leading-relaxed p-4">
+            Snap a dramatic "main character staring thoughtfully out the window" photo of a teammate during the train ride.
+          </p>
+        </div>
+
+        <!-- Visually Distinct WhatsApp Instruction Callout -->
+        <div class="whatsapp-callout-box px-4 py-3 flex items-center gap-2.5 text-xs sm:text-sm leading-snug">
+          <span class="text-base shrink-0">💬</span>
+          <span>Remember to send proof to CityTravelsToKabini</span>
+        </div>
+
+        <!-- Primary & Secondary Actions -->
+        <div class="space-y-2.5 pt-0.5">
+          <button
+            type="button"
+            onclick="markMissionCompleted()"
+            class="btn-gold w-full px-4 py-3.5 text-sm sm:text-base tracking-wide flex items-center justify-center gap-2"
+          >
+            <span>✅</span>
+            <span>Mark Completed (+100 PTS)</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="skipOrRerollMission()"
+            class="btn-emerald-outline w-full px-4 py-2.5 text-xs sm:text-sm flex items-center justify-center gap-1.5"
+          >
+            <span>⏭️</span>
+            <span>Skip / New Mission</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- COLLAPSIBLE "MY COMPLETED MISSIONS" CARD -->
+      <div class="expedition-card overflow-hidden">
+        <button
+          type="button"
+          id="completed-drawer-toggle"
+          onclick="toggleCompletedDrawer()"
+          aria-expanded="true"
+          class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-white/[0.03] transition"
+        >
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base">✅</span>
+            <span class="font-storybook text-base text-white truncate">My Completed Missions</span>
+            <span id="completed-count-pill" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs shrink-0">
+              0
+            </span>
+          </div>
+          <span id="completed-drawer-chevron" class="text-emerald-300 text-sm rotate-180 transition-transform duration-150">
+            ▾
+          </span>
+        </button>
+
+        <div id="completed-drawer-body" class="px-4 pb-4 pt-1 border-t border-emerald-500/15">
+          <div id="completed-list-container" class="space-y-2 max-h-72 overflow-y-auto pr-0.5">
+            <!-- Populated dynamically with Mission Name + Undo button only -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         SCREEN 3: HOST HQ (PASSCODE: 2371) — AUTO LIVE TALLY & TASK AUDIT
+         ===================================================================== -->
+    <main id="screen-host" class="relative z-10 hidden flex-1 space-y-4">
+      <div class="expedition-card px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 border-amber-400/35">
+        <div>
+          <h2 class="font-storybook text-base text-amber-300 tracking-tight">🛡️ Host HQ</h2>
+          <p class="subtle-label text-[10px]">Live tally &amp; proof audit</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="hostUnlockDeviceProfile()"
+            class="btn-ghost btn-host-bold px-2.5 py-2 text-[11px] text-rose-200 border-rose-400/35"
+            title="Unlock profile lock on this specific phone"
+          >
+            🔓 Unlock Phone
+          </button>
+          <button
+            type="button"
+            onclick="exitHostHQ()"
+            class="btn-ghost btn-host-bold px-3 py-2 text-xs text-emerald-200 border-emerald-500/30"
+          >
+            ← Back
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Tab Navigation Bar -->
+      <div class="grid grid-cols-4 gap-1 bg-[#08120e]/70 p-1.5 rounded-2xl border border-emerald-500/25 backdrop-blur-md">
+        <button
+          type="button"
+          id="host-tab-btn-tally"
+          onclick="switchHostTab('tally')"
+          class="btn-host-bold py-2.5 px-1 rounded-xl text-[11px] sm:text-xs transition bg-amber-400 text-emerald-950"
+        >
+          1. Live Tally
+        </button>
+        <button
+          type="button"
+          id="host-tab-btn-roster"
+          onclick="switchHostTab('roster')"
+          class="btn-host-bold py-2.5 px-1 rounded-xl text-[11px] sm:text-xs transition text-slate-300 hover:text-white"
+        >
+          2. Roster (29)
+        </button>
+        <button
+          type="button"
+          id="host-tab-btn-missions"
+          onclick="switchHostTab('missions')"
+          class="btn-host-bold py-2.5 px-1 rounded-xl text-[11px] sm:text-xs transition text-slate-300 hover:text-white"
+        >
+          3. Missions
+        </button>
+        <button
+          type="button"
+          id="host-tab-btn-share"
+          onclick="switchHostTab('share')"
+          class="btn-host-bold py-2.5 px-1 rounded-xl text-[11px] sm:text-xs transition text-slate-300 hover:text-white"
+        >
+          4. Share Link
+        </button>
+      </div>
+
+      <!-- TAB 1: AUTOMATIC LIVE TALLY & EXPANDABLE PLAYER TASK AUDIT -->
+      <div id="host-panel-tally" class="space-y-4">
+        <div class="expedition-card p-4 border-amber-400/35">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm text-amber-400 uppercase tracking-wider">🏆 Top 3 Podium</h3>
+            <button
+              type="button"
+              onclick="copyLeaderboardForWhatsApp()"
+              class="btn-ghost btn-host-bold px-3 py-1.5 text-[11px] text-amber-300 border-amber-400/40 shrink-0"
+            >
+              📋 Copy Standings
+            </button>
+          </div>
+          <div id="top-agents-podium" class="grid grid-cols-3 gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="expedition-card p-4 sm:p-5">
+          <div class="mb-2.5">
+            <h3 class="text-sm text-white uppercase tracking-wider">Live Tally &amp; Audit</h3>
+            <p class="text-[11px] text-slate-300/80">Tap any player to check tasks &amp; confirm WhatsApp proofs</p>
+          </div>
+
+          <input
+            type="text"
+            id="tally-search-input"
+            oninput="renderLiveTallyList()"
+            placeholder="Filter teammate name..."
+            class="forest-input text-sm mb-3"
+          />
+
+          <div id="live-tally-list" class="space-y-2 max-h-[480px] overflow-y-auto pr-0.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ROSTER SETUP (29 TEAMMATES) -->
+      <div id="host-panel-roster" class="hidden expedition-card p-5 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm text-white uppercase tracking-wider">29-Teammate Roster</h3>
+            <p class="text-xs text-slate-300">One name per line (up to 29).</p>
+          </div>
+          <span id="host-roster-counter" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-xs text-emerald-300">
+            29 / 29 Names
+          </span>
+        </div>
+
+        <textarea
+          id="host-roster-textarea"
+          rows="12"
+          oninput="updateRosterLineCounter()"
+          class="forest-input text-sm leading-relaxed"
+          placeholder="One teammate name per line..."
+        ></textarea>
+
+        <div class="flex gap-2">
+          <button
+            type="button"
+            onclick="saveHostRoster()"
+            class="btn-gold flex-1 py-3 px-4 text-xs sm:text-sm uppercase tracking-wide"
+          >
+            Save Roster
+          </button>
+          <button
+            type="button"
+            onclick="resetHostRosterDefault()"
+            class="btn-ghost btn-host-bold px-3.5 py-3 text-xs text-slate-300"
+          >
+            Reset Default
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 3: MISSION DECK EDITOR (ADD, EDIT, DELETE) -->
+      <div id="host-panel-missions" class="hidden space-y-4">
+        <div class="expedition-card p-4 sm:p-5 space-y-3">
+          <h3 id="mission-form-heading" class="text-sm text-amber-400 uppercase tracking-wider">
+            Add Mission
+          </h3>
+          <input type="hidden" id="edit-mission-id" value="" />
+
+          <div>
+            <label for="mission-form-title" class="text-xs text-slate-300 block mb-1">Mission Title</label>
+            <input
+              type="text"
+              id="mission-form-title"
+              placeholder="e.g., Filter Coffee Cheers"
+              class="forest-input text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="mission-form-proof" class="text-xs text-slate-300 block mb-1">Proof Format</label>
+            <select id="mission-form-proof" class="forest-input text-sm">
+              <option value="PHOTO">📸 Photo Proof</option>
+              <option value="VIDEO">🎥 5–10s Video Proof</option>
+              <option value="VOICE">🎙️ Voice Note Proof</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mission-form-desc" class="text-xs text-slate-300 block mb-1">Mission Instructions</label>
+            <textarea
+              id="mission-form-desc"
+              rows="3"
+              placeholder="Describe what the player should capture..."
+              class="forest-input text-sm"
+            ></textarea>
+          </div>
+
+          <div class="flex gap-2">
+            <button
+              type="button"
+              id="mission-form-submit-btn"
+              onclick="saveMissionForm()"
+              class="btn-gold flex-1 py-3 px-4 text-xs sm:text-sm uppercase tracking-wide"
+            >
+              + Add to Deck
+            </button>
+            <button
+              type="button"
+              id="cancel-edit-mission-btn"
+              onclick="cancelEditMission()"
+              class="hidden btn-ghost px-3.5 py-3 text-xs text-slate-300"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <div class="expedition-card p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="host-mission-count" class="text-sm text-white uppercase tracking-wider">
+              24 Missions
+            </h3>
+            <button
+              type="button"
+              onclick="restoreDefault24Missions()"
+              class="text-xs text-amber-300 hover:underline"
+            >
+              Restore Defaults
+            </button>
+          </div>
+
+          <div id="host-missions-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-0.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SHARE TRIP LINK (#cfg=...) -->
+      <div id="host-panel-share" class="hidden expedition-card p-5 space-y-4">
+        <div class="space-y-1.5">
+          <h3 class="text-sm text-amber-400 uppercase tracking-wider">
+            Share Custom Trip Link
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Copies a shareable link containing your roster and mission deck.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="generateAndCopyTripLink()"
+          class="btn-gold w-full py-3.5 px-4 text-xs sm:text-sm uppercase tracking-wide flex items-center justify-center gap-2"
+        >
+          <span>🔗</span>
+          <span>Generate &amp; Copy Shareable Link</span>
+        </button>
+
+        <div
+          id="share-link-box"
+          class="hidden expedition-subcard p-3 text-[11px] font-mono text-emerald-200 break-all select-all max-h-32 overflow-y-auto"
+        ></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =======================================================================
+       HOST HQ PASSCODE MODAL (PASSCODE: 2371)
+       ======================================================================= -->
+  <div
+    id="host-passcode-modal"
+    class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div id="host-passcode-card" class="expedition-card w-full max-w-xs p-5 space-y-4 border-amber-400/40">
+      <div class="text-center space-y-1">
+        <div class="text-2xl">🛡️</div>
+        <h3 class="font-storybook text-lg text-amber-300">
+          Host HQ Access
+        </h3>
+        <p class="subtle-label text-[10px]">
+          Enter 4-Digit PIN
+        </p>
+      </div>
+
+      <div>
+        <input
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          id="host-passcode-input"
+          oninput="handlePasscodeInput(this.value)"
+          onkeydown="if (event.key === 'Enter') submitHostPasscode();"
+          placeholder="••••"
+          class="forest-input text-center text-2xl tracking-[0.5em]"
+        />
+        <p id="host-passcode-error" class="text-xs text-rose-400 text-center mt-1.5 min-h-[1rem]"></p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onclick="closeHostPasscodeModal()"
+          class="btn-ghost py-2.5 text-xs text-slate-300"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          onclick="submitHostPasscode()"
+          class="btn-gold py-2.5 text-xs uppercase tracking-wide"
+        >
+          Unlock
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       JAVASCRIPT ENGINE: WEB AUDIO JUNGLE SOUNDSCAPE, FIREBASE SYNC & GAMEPLAY
+       ======================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // -------------------------------------------------------------------------
+    // 1. CONSTANTS & STORAGE KEYS
+    // -------------------------------------------------------------------------
+    const HOST_PASSCODE = "2371";
+    const STORAGE_CONFIG_KEY = "kabini_undercover_cfg_v4";
+    const STORAGE_PROFILES_KEY = "kabini_player_profiles";
+    const STORAGE_ACTIVE_PLAYER_KEY = "kabini_active_player";
+
+    // Default 29-person roster starting with Akshaya + 28 sample slots editable in Host HQ
+    const DEFAULT_ROSTER = [
+      "Akshaya",
+      ...Array.from({ length: 28 }, (_, idx) => `Agent ${String(idx + 2).padStart(2, "0")}`)
+    ];
+
+    // All 24 Visual & Audio Ice-Breaker Missions
+    const DEFAULT_MISSIONS = [
+      {
+        id: "m01",
+        title: "Window Seat Cinema",
+        proofType: "PHOTO",
+        leg: "Train",
+        desc: "Snap a dramatic 'main character staring thoughtfully out the window' photo of a teammate during the train ride."
+      },
+      {
+        id: "m02",
+        title: "0.5x Wide-Angle Squad",
+        proofType: "PHOTO",
+        leg: "Any",
+        desc: "Take a high-angle 0.5x ultra-wide selfie with at least 4 teammates looking overly serious."
+      },
+      {
+        id: "m03",
+        title: "Chai / Filter Coffee Cheers",
+        proofType: "PHOTO",
+        leg: "Any",
+        desc: "Capture a close-up photo clinking tea or filter coffee cups with a teammate at a station stop or resort buffet."
+      },
+      {
+        id: "m04",
+        title: "Twinning Alert!",
+        proofType: "PHOTO",
+        leg: "Any",
+        desc: "Spot two teammates wearing matching colors or patterns and get them to pose back-to-back like movie spies."
+      },
+      {
+        id: "m05",
+        title: "Indie Band Album Cover",
+        proofType: "PHOTO",
+        leg: "Resort",
+        desc: "Direct 3 teammates to pose like a serious indie rock band on the resort lawn or beside the bus."
+      },
+      {
+        id: "m06",
+        title: "The Peaceful Power Nap",
+        proofType: "PHOTO",
+        leg: "Train",
+        desc: "Catch a wholesome, candid photo of a teammate fast asleep during transit (keep it friendly!)."
+      },
+      {
+        id: "m07",
+        title: "First Kabini Wildlife Spotter",
+        proofType: "PHOTO",
+        leg: "Bus",
+        desc: "Snap a clear photo of the first wild animal, langur, deer, or exotic bird spotted near Kabini."
+      },
+      {
+        id: "m08",
+        title: "Forced Perspective Giant",
+        proofType: "PHOTO",
+        leg: "Resort",
+        desc: "Take a creative optical-illusion photo making it look like you are holding a teammate (or the bus) in your palm."
+      },
+      {
+        id: "m09",
+        title: "Sunglasses / Mirror Reflection",
+        proofType: "PHOTO",
+        leg: "Bus",
+        desc: "Capture a group selfie reflected in a teammate's sunglasses, bus side-mirror, or resort glass door."
+      },
+      {
+        id: "m10",
+        title: "Snack Swap Diplomacy",
+        proofType: "PHOTO",
+        leg: "Train",
+        desc: "Trade snacks with someone from another bay/row and snap a celebratory photo holding your newly acquired snack."
+      },
+      {
+        id: "m11",
+        title: "5-Second Slow-Mo Walk",
+        proofType: "VIDEO",
+        leg: "Resort",
+        desc: "Film a 5–8 second dramatic slow-motion video of 2–3 teammates walking out of the bus or resort lobby like action heroes."
+      },
+      {
+        id: "m12",
+        title: "Synchronized Head Turn",
+        proofType: "VIDEO",
+        leg: "Any",
+        desc: "Record a 5-second clip where you and two teammates turn toward the camera in unison with dramatic expressions."
+      },
+      {
+        id: "m13",
+        title: "Instant Rock-Paper-Scissors",
+        proofType: "VIDEO",
+        leg: "Any",
+        desc: "Film a high-stakes best-of-3 Rock-Paper-Scissors showdown between two teammates."
+      },
+      {
+        id: "m14",
+        title: "Bus Window Vibe Check",
+        proofType: "VIDEO",
+        leg: "Bus",
+        desc: "Shoot a 6-second scenic clip panning from your cheering teammates inside the bus out to the Mysuru–Kabini greenery."
+      },
+      {
+        id: "m15",
+        title: "High-Five Chain Reaction",
+        proofType: "VIDEO",
+        leg: "Resort",
+        desc: "Record a 7-second continuous clip of you giving high-fives to 4 different teammates in a row."
+      },
+      {
+        id: "m16",
+        title: "3-Second Dance Hook",
+        proofType: "VIDEO",
+        leg: "Resort",
+        desc: "Convince a teammate to hit a 3-second signature dance move or hook step on camera."
+      },
+      {
+        id: "m17",
+        title: "Fake Travel Vlogger Intro",
+        proofType: "VIDEO",
+        leg: "Bus",
+        desc: "Film a 8-second enthusiastic 'Hey guys, welcome back to my travel vlog!' intro with a teammate photobombing behind you."
+      },
+      {
+        id: "m18",
+        title: "David Attenborough Safari Voice",
+        proofType: "VOICE",
+        leg: "Bus",
+        desc: "Send a 8-second voice note narrating a teammate eating snacks or packing bags as if they are a rare Kabini wildlife species."
+      },
+      {
+        id: "m19",
+        title: "2-Line Chorus Sing-Along",
+        proofType: "VOICE",
+        leg: "Any",
+        desc: "Grab a teammate and record a 6-second voice note singing two lines of any iconic Tamil, Hindi, or English road-trip song."
+      },
+      {
+        id: "m20",
+        title: "Breaking News Bulletin",
+        proofType: "VOICE",
+        leg: "Train",
+        desc: "Deliver a 7-second dramatic news-anchor voice note reporting a funny update from your train coach or bus row."
+      },
+      {
+        id: "m21",
+        title: "3-Word Trip Review",
+        proofType: "VOICE",
+        leg: "Any",
+        desc: "Interview 3 teammates in a single 8-second voice note—each person is only allowed to describe the trip in 3 words!"
+      },
+      {
+        id: "m22",
+        title: "Jungle Animal Sound-Off",
+        proofType: "VOICE",
+        leg: "Resort",
+        desc: "Record a 5-second voice note with a teammate doing your best peacock, elephant, or langur impression."
+      },
+      {
+        id: "m23",
+        title: "Movie Trailer Voiceover",
+        proofType: "VOICE",
+        leg: "Any",
+        desc: "Record a deep, dramatic movie-trailer voice note introducing your squad's arrival in Kabini."
+      },
+      {
+        id: "m24",
+        title: "Sunset / Bonfire Silhouette",
+        proofType: "PHOTO",
+        leg: "Resort",
+        desc: "Snap a dramatic backlit silhouette photo of teammates posing against the Kabini evening sky or resort lights."
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. APPLICATION STATE & ISOLATED PER-PLAYER STORAGE
+    // -------------------------------------------------------------------------
+    let appConfig = {
+      roster: [...DEFAULT_ROSTER],
+      missions: [...DEFAULT_MISSIONS]
+    };
+
+    let playerProfiles = {};
+    let activePlayerKey = "";
+    let isCompletedDrawerOpen = true;
+    let expandedHostPlayerKeys = new Set();
+
+    let db = null;
+    let firestoreAppId = "kabini-undercover-default";
+    let isFirestoreConnected = false;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizePlayerKey(name) {
+      return String(name || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function formatDisplayName(name) {
+      return String(name || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .slice(0, 32);
+    }
+
+    function normalizeRoster(list) {
+      const cleaned = [];
+      const seen = new Set();
+      (Array.isArray(list) ? list : []).forEach((item) => {
+        const display = formatDisplayName(item);
+        const key = normalizePlayerKey(display);
+        if (display && !seen.has(key) && cleaned.length < 29) {
+          seen.add(key);
+          cleaned.push(display);
+        }
+      });
+      return cleaned.length > 0 ? cleaned : [...DEFAULT_ROSTER];
+    }
+
+    function encodeConfigToHash(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let binary = "";
+      bytes.forEach((b) => {
+        binary += String.fromCharCode(b);
+      });
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeConfigFromHash(hashStr) {
+      try {
+        const clean = hashStr.replace(/^#cfg=/, "").replace(/-/g, "+").replace(/_/g, "/");
+        const padded = clean + "=".repeat((4 - (clean.length % 4)) % 4);
+        const binary = atob(padded);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        const json = new TextDecoder().decode(bytes);
+        return JSON.parse(json);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveConfigLocal() {
+      try {
+        localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(appConfig));
+      } catch (_) {}
+    }
+
+    function saveProfilesLocal() {
+      try {
+        localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(playerProfiles));
+        localStorage.setItem(STORAGE_ACTIVE_PLAYER_KEY, activePlayerKey || "");
+      } catch (_) {}
+    }
+
+    function loadAllLocalState() {
+      try {
+        const rawCfg = localStorage.getItem(STORAGE_CONFIG_KEY);
+        if (rawCfg) {
+          const parsed = JSON.parse(rawCfg);
+          if (parsed && Array.isArray(parsed.roster)) {
+            appConfig.roster = normalizeRoster(parsed.roster);
+          }
+          if (parsed && Array.isArray(parsed.missions) && parsed.missions.length > 0) {
+            appConfig.missions = parsed.missions;
+          }
+        }
+      } catch (_) {}
+
+      // Check URL hash (#cfg=...) so shared links apply immediately
+      if (window.location.hash && window.location.hash.startsWith("#cfg=")) {
+        const shared = decodeConfigFromHash(window.location.hash);
+        if (shared) {
+          if (Array.isArray(shared.r) && shared.r.length > 0) {
+            appConfig.roster = normalizeRoster(shared.r);
+          }
+          if (Array.isArray(shared.m) && shared.m.length > 0) {
+            appConfig.missions = shared.m.map((item, idx) => ({
+              id: item.i || `shared_${idx}`,
+              title: item.t || "Secret Mission",
+              proofType: item.p || "PHOTO",
+              leg: item.l || "Any",
+              desc: item.d || ""
+            }));
+          }
+          saveConfigLocal();
+        }
+      }
+
+      try {
+        const rawProfiles = localStorage.getItem(STORAGE_PROFILES_KEY);
+        if (rawProfiles) {
+          const parsedProfiles = JSON.parse(rawProfiles);
+          if (parsedProfiles && typeof parsedProfiles === "object") {
+            playerProfiles = parsedProfiles;
+          }
+        }
+        const savedActive = localStorage.getItem(STORAGE_ACTIVE_PLAYER_KEY);
+        if (savedActive && playerProfiles[savedActive]) {
+          activePlayerKey = savedActive;
+        }
+      } catch (_) {}
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. REAL-TIME FIREBASE SYNC (WITH AUTOMATIC OFFLINE FALLBACK)
+    // -------------------------------------------------------------------------
+    function updateSyncIndicators(isLive) {
+      isFirestoreConnected = Boolean(isLive);
+    }
+
+    async function initFirebaseSync() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          updateSyncIndicators(false);
+          return;
+        }
+
+        const firebaseConfig =
+          typeof __firebase_config === "string"
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+
+        if (!firebaseConfig || !firebaseConfig.apiKey) {
+          updateSyncIndicators(false);
+          return;
+        }
+
+        if (typeof __app_id !== "undefined" && __app_id) {
+          firestoreAppId = String(__app_id).replace(/[^a-zA-Z0-9_-]/g, "_");
+        }
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          if (!user || !db) return;
+          updateSyncIndicators(true);
+
+          const configRef = doc(db, "artifacts", firestoreAppId, "public", "data", "config", "main");
+          onSnapshot(
+            configRef,
+            (snap) => {
+              if (!snap.exists()) return;
+              const data = snap.data();
+              if (Array.isArray(data.roster) && data.roster.length > 0) {
+                appConfig.roster = normalizeRoster(data.roster);
+              }
+              if (Array.isArray(data.missions) && data.missions.length > 0) {
+                appConfig.missions = data.missions;
+              }
+              saveConfigLocal();
+              if (!document.getElementById("screen-entry").classList.contains("hidden")) {
+                populatePlayerEntryScreen();
+              }
+              if (!document.getElementById("screen-host").classList.contains("hidden")) {
+                renderHostMissionsList();
+                renderLiveTallyList();
+              }
+            },
+            () => updateSyncIndicators(false)
+          );
+
+          const profilesCol = collection(db, "artifacts", firestoreAppId, "public", "data", "profiles");
+          onSnapshot(
+            profilesCol,
+            (snapshot) => {
+              snapshot.forEach((docSnap) => {
+                const key = docSnap.id;
+                const remote = docSnap.data();
+                if (!remote) return;
+                const local = playerProfiles[key];
+                if (!local || (remote.updatedAt || 0) >= (local.updatedAt || 0)) {
+                  playerProfiles[key] = {
+                    displayName: remote.displayName || (local && local.displayName) || key,
+                    points: Number(remote.points) || 0,
+                    currentMissionId: remote.currentMissionId || (local && local.currentMissionId) || "",
+                    completedHistory: Array.isArray(remote.completedHistory) ? remote.completedHistory : [],
+                    skippedIds: Array.isArray(remote.skippedIds) ? remote.skippedIds : [],
+                    updatedAt: Number(remote.updatedAt) || Date.now()
+                  };
+                }
+              });
+
+              saveProfilesLocal();
+
+              if (activePlayerKey && playerProfiles[activePlayerKey]) {
+                ensureProfileHasValidMission(playerProfiles[activePlayerKey]);
+                if (!document.getElementById("screen-play").classList.contains("hidden")) {
+                  renderPlayScreen(false);
+                }
+              }
+
+              if (!document.getElementById("screen-host").classList.contains("hidden")) {
+                renderLiveTallyList();
+              }
+            },
+            () => updateSyncIndicators(false)
+          );
+        });
+      } catch (err) {
+        console.warn("Running in offline local cache mode:", err);
+        updateSyncIndicators(false);
+      }
+    }
+
+    async function syncConfigToFirestore() {
+      if (!db || !isFirestoreConnected) return;
+      try {
+        const configRef = doc(db, "artifacts", firestoreAppId, "public", "data", "config", "main");
+        await setDoc(
+          configRef,
+          {
+            roster: appConfig.roster,
+            missions: appConfig.missions,
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+      } catch (_) {}
+    }
+
+    async function syncProfileToFirestore(playerKey) {
+      if (!db || !isFirestoreConnected || !playerKey || !playerProfiles[playerKey]) return;
+      try {
+        const prof = playerProfiles[playerKey];
+        const profRef = doc(db, "artifacts", firestoreAppId, "public", "data", "profiles", playerKey);
+        await setDoc(
+          profRef,
+          {
+            displayName: prof.displayName,
+            points: prof.points,
+            currentMissionId: prof.currentMissionId || "",
+            completedHistory: prof.completedHistory || [],
+            skippedIds: prof.skippedIds || [],
+            updatedAt: prof.updatedAt || Date.now()
+          },
+          { merge: true }
+        );
+      } catch (_) {}
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. ISOLATED PLAYER PROFILE & DECK CYCLING HELPERS
+    // -------------------------------------------------------------------------
+    function getOrCreateProfile(rawName) {
+      const displayName = formatDisplayName(rawName);
+      const key = normalizePlayerKey(displayName);
+      if (!key) return null;
+
+      if (!playerProfiles[key]) {
+        playerProfiles[key] = {
+          displayName,
+          points: 0,
+          currentMissionId: "",
+          completedHistory: [],
+          skippedIds: [],
+          updatedAt: Date.now()
+        };
+      } else {
+        playerProfiles[key].displayName = displayName;
+      }
+      return { key, profile: playerProfiles[key] };
+    }
+
+    function getActiveProfile() {
+      if (!activePlayerKey) return null;
+      return playerProfiles[activePlayerKey] || null;
+    }
+
+    function pickNextMissionId(profile, excludeId = "") {
+      const deck = appConfig.missions;
+      if (!deck || deck.length === 0) return "";
+      if (deck.length === 1) return deck[0].id;
+
+      const completedIds = new Set((profile.completedHistory || []).map((item) => item.missionId));
+      const skippedIds = new Set(profile.skippedIds || []);
+
+      // Tier 1: Uncompleted AND not recently skipped
+      let candidates = deck.filter(
+        (m) => m.id !== excludeId && !completedIds.has(m.id) && !skippedIds.has(m.id)
+      );
+
+      // Tier 2: Any uncompleted mission (reset skipped pool if needed)
+      if (candidates.length === 0) {
+        profile.skippedIds = [];
+        candidates = deck.filter((m) => m.id !== excludeId && !completedIds.has(m.id));
+      }
+
+      // Tier 3: Full deck completed — recycle any mission except the immediate current one
+      if (candidates.length === 0) {
+        candidates = deck.filter((m) => m.id !== excludeId);
+      }
+
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      return chosen ? chosen.id : deck[0].id;
+    }
+
+    function ensureProfileHasValidMission(profile) {
+      if (!profile || !appConfig.missions.length) return;
+      const exists = appConfig.missions.some((m) => m.id === profile.currentMissionId);
+      if (!exists) {
+        profile.currentMissionId = pickNextMissionId(profile, "");
+        profile.updatedAt = Date.now();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. SCREEN 2: ACTIVE MISSION RENDERING, COMPLETION & TWO-LAYER UNDO
+    // -------------------------------------------------------------------------
+    function getProofMeta(proofType) {
+      const type = String(proofType || "PHOTO").toUpperCase();
+      if (type === "VIDEO") {
+        return {
+          badgeClass: "badge-video",
+          badgeText: "🎥 5–10s VIDEO PROOF"
+        };
+      }
+      if (type === "VOICE") {
+        return {
+          badgeClass: "badge-voice",
+          badgeText: "🎙️ VOICE NOTE PROOF"
+        };
+      }
+      return {
+        badgeClass: "badge-photo",
+        badgeText: "📸 PHOTO PROOF"
+      };
+    }
+
+    function renderPlayScreen(animateCard = false) {
+      const profile = getActiveProfile();
+      if (!profile) return;
+
+      ensureProfileHasValidMission(profile);
+      const mission =
+        appConfig.missions.find((m) => m.id === profile.currentMissionId) || appConfig.missions[0];
+
+      const nameEl = document.getElementById("active-player-name");
+      const ptsEl = document.getElementById("active-player-points");
+      const proofBadgeEl = document.getElementById("mission-proof-badge");
+      const titleEl = document.getElementById("mission-title");
+      const descEl = document.getElementById("mission-desc");
+      const cardEl = document.getElementById("active-mission-card");
+
+      const totalPts = (profile.completedHistory || []).length * 100;
+      profile.points = totalPts;
+
+      if (nameEl) nameEl.textContent = `Welcome, Agent ${profile.displayName}`;
+      if (ptsEl) ptsEl.textContent = `${totalPts} PTS`;
+
+      if (mission) {
+        const meta = getProofMeta(mission.proofType);
+        if (proofBadgeEl) {
+          proofBadgeEl.className = `${meta.badgeClass} inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs tracking-wide uppercase`;
+          proofBadgeEl.textContent = meta.badgeText;
+        }
+        if (titleEl) titleEl.textContent = mission.title;
+        if (descEl) descEl.textContent = mission.desc;
+      }
+
+      if (animateCard && cardEl) {
+        cardEl.classList.remove("animate-card-deal");
+        void cardEl.offsetWidth;
+        cardEl.classList.add("animate-card-deal");
+      }
+
+      renderCompletedDrawer(profile);
+    }
+
+    function renderCompletedDrawer(profile) {
+      const history = Array.isArray(profile.completedHistory) ? profile.completedHistory : [];
+      const countPill = document.getElementById("completed-count-pill");
+      const listContainer = document.getElementById("completed-list-container");
+
+      if (countPill) countPill.textContent = `${history.length}`;
+      if (!listContainer) return;
+
+      if (history.length === 0) {
+        listContainer.innerHTML = `
+          <div class="expedition-subcard p-3.5 text-center text-xs text-emerald-100/65">
+            No completed missions yet.
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = [...history]
+        .reverse()
+        .map((item) => {
+          return `
+            <div class="expedition-subcard px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+              <span class="text-xs sm:text-sm text-emerald-50 truncate">${escapeHtml(item.title)}</span>
+
+              <button
+                type="button"
+                onclick="undoCompletedMissionByUid('${escapeHtml(item.uid)}')"
+                class="btn-ghost px-2.5 py-1 text-[11px] text-amber-300 border-amber-400/35 shrink-0"
+                title="Undo this completion"
+              >
+                ↩️ Undo
+              </button>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function toggleCompletedDrawer() {
+      isCompletedDrawerOpen = !isCompletedDrawerOpen;
+      const body = document.getElementById("completed-drawer-body");
+      const toggle = document.getElementById("completed-drawer-toggle");
+      const chevron = document.getElementById("completed-drawer-chevron");
+
+      if (body) body.classList.toggle("hidden", !isCompletedDrawerOpen);
+      if (toggle) toggle.setAttribute("aria-expanded", String(isCompletedDrawerOpen));
+      if (chevron) {
+        chevron.classList.toggle("rotate-180", isCompletedDrawerOpen);
+      }
+    }
+
+    function markMissionCompleted() {
+      const profile = getActiveProfile();
+      if (!profile) return;
+
+      JungleAudioEngine.ensureStarted();
+
+      const mission =
+        appConfig.missions.find((m) => m.id === profile.currentMissionId) || appConfig.missions[0];
+      if (!mission) return;
+
+      const entry = {
+        uid: `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        missionId: mission.id,
+        title: mission.title,
+        proofType: mission.proofType || "PHOTO",
+        completedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        verifiedByHost: false
+      };
+
+      if (!Array.isArray(profile.completedHistory)) {
+        profile.completedHistory = [];
+      }
+      profile.completedHistory.push(entry);
+      profile.points = profile.completedHistory.length * 100;
+      profile.currentMissionId = pickNextMissionId(profile, mission.id);
+      profile.updatedAt = Date.now();
+
+      saveProfilesLocal();
+      syncProfileToFirestore(activePlayerKey);
+
+      playChime(660, 0.09);
+      setTimeout(() => playChime(880, 0.12), 95);
+
+      renderPlayScreen(true);
+      showToast(`Completed "${mission.title}" (+100 PTS)!`, "success", entry.uid);
+    }
+
+    function skipOrRerollMission() {
+      const profile = getActiveProfile();
+      if (!profile) return;
+
+      JungleAudioEngine.ensureStarted();
+
+      const currentId = profile.currentMissionId;
+      if (!Array.isArray(profile.skippedIds)) {
+        profile.skippedIds = [];
+      }
+      if (currentId && !profile.skippedIds.includes(currentId)) {
+        profile.skippedIds.push(currentId);
+      }
+
+      profile.currentMissionId = pickNextMissionId(profile, currentId);
+      profile.updatedAt = Date.now();
+
+      saveProfilesLocal();
+      syncProfileToFirestore(activePlayerKey);
+
+      playChime(440, 0.06);
+      renderPlayScreen(true);
+    }
+
+    function undoCompletedMissionByUid(entryUid) {
+      const profile = getActiveProfile();
+      if (!profile || !Array.isArray(profile.completedHistory)) return;
+
+      const idx = profile.completedHistory.findIndex((item) => item.uid === entryUid);
+      if (idx === -1) return;
+
+      const [removed] = profile.completedHistory.splice(idx, 1);
+      profile.points = profile.completedHistory.length * 100;
+
+      if (removed && appConfig.missions.some((m) => m.id === removed.missionId)) {
+        profile.currentMissionId = removed.missionId;
+      }
+      profile.updatedAt = Date.now();
+
+      saveProfilesLocal();
+      syncProfileToFirestore(activePlayerKey);
+
+      playChime(390, 0.07);
+      renderPlayScreen(true);
+      showToast(`↩️ Undid "${removed.title}" (-100 PTS).`, "info");
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. SCREEN ROUTING & NON-BLOCKING TOAST NOTIFICATIONS
+    // -------------------------------------------------------------------------
+    function showScreen(screenId) {
+      ["screen-entry", "screen-play", "screen-host"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== screenId);
+      });
+
+      // Keep home screen completely static (non-scrolling), while allowing play/host screens to scroll if needed
+      const shell = document.getElementById("app-shell");
+      const isHome = screenId === "screen-entry";
+      document.body.style.overflow = isHome ? "hidden" : "";
+      if (shell) {
+        shell.classList.toggle("h-[100dvh]", isHome);
+        shell.classList.toggle("overflow-hidden", isHome);
+        shell.classList.toggle("min-h-[100dvh]", !isHome);
+      }
+
+      // Mild & hearable on homescreen; reduced softer volume on signed-in/host screens
+      JungleAudioEngine.setScreenMode(isHome ? "home" : "play");
+    }
+
+    function showToast(message, type = "info", undoUid = "") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      container.innerHTML = "";
+
+      const borderClass =
+        type === "success"
+          ? "border-emerald-400/50 bg-[#0d2d22]/95 text-emerald-100"
+          : type === "error"
+            ? "border-rose-400/50 bg-[#2b1016]/95 text-rose-100"
+            : "border-amber-400/45 bg-[#102920]/95 text-amber-100";
+
+      const toast = document.createElement("div");
+      toast.className = `fade-in pointer-events-auto rounded-2xl border ${borderClass} px-4 py-3 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 text-xs sm:text-sm`;
+
+      const undoButtonHtml = undoUid
+        ? `<button
+            type="button"
+            onclick="undoCompletedMissionByUid('${escapeHtml(undoUid)}')"
+            class="px-3 py-1 rounded-xl bg-amber-400 text-emerald-950 font-semibold text-xs shrink-0 hover:brightness-105 active:scale-95 transition"
+          >
+            ↩️ Undo
+          </button>`
+        : "";
+
+      toast.innerHTML = `
+        <span class="leading-snug">${escapeHtml(message)}</span>
+        ${undoButtonHtml}
+      `;
+
+      container.appendChild(toast);
+
+      const timeoutMs = undoUid ? 7000 : 3200;
+      setTimeout(() => {
+        if (toast.parentNode === container) {
+          toast.remove();
+        }
+      }, timeoutMs);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. SOUND CHIMES & LOGIN WELCOME CELEBRATION OVERLAY
+    // -------------------------------------------------------------------------
+    function playChime(freq = 620, durationSec = 0.08) {
+      try {
+        if (!JungleAudioEngine.ctx) {
+          JungleAudioEngine.initGraph();
+        }
+        const ctx = JungleAudioEngine.ctx;
+        if (!ctx) return;
+        if (ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.07, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + durationSec + 0.02);
+      } catch (_) {}
+    }
+
+    function playWelcomeFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        setTimeout(() => playChime(freq, 0.14), idx * 95);
+      });
+    }
+
+    function triggerWelcomeCelebration(displayName) {
+      const overlay = document.getElementById("welcome-celebration-overlay");
+      const nameEl = document.getElementById("welcome-agent-name");
+      const particlesEl = document.getElementById("welcome-particles-layer");
+      if (!overlay || !nameEl || !particlesEl) return;
+
+      nameEl.textContent = displayName;
+      particlesEl.innerHTML = "";
+
+      const symbols = ["🌿", "🍃", "✨", "🌱", "🐾", "🦊"];
+      for (let i = 0; i < 18; i++) {
+        const span = document.createElement("span");
+        span.className = "welcome-leaf-particle absolute text-base select-none";
+        span.textContent = symbols[i % symbols.length];
+        span.style.left = `${6 + Math.random() * 88}%`;
+        span.style.top = `${-12 + Math.random() * 28}%`;
+        span.style.animationDelay = `${(Math.random() * 0.55).toFixed(2)}s`;
+        particlesEl.appendChild(span);
+      }
+
+      // Stays visible until the player explicitly taps "Let's Go"
+      overlay.classList.remove("hidden");
+      playWelcomeFanfare();
+    }
+
+    function dismissWelcomeCelebration() {
+      JungleAudioEngine.ensureStarted();
+      const overlay = document.getElementById("welcome-celebration-overlay");
+      if (overlay) overlay.classList.add("hidden");
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. SCREEN 1: PLAYER SELECTION & PROFILE LOCK-IN
+    // -------------------------------------------------------------------------
+    function populatePlayerEntryScreen() {
+      const select = document.getElementById("player-select");
+      if (!select) return;
+
+      const optionsHtml = appConfig.roster
+        .map((name, idx) => {
+          const num = String(idx + 1).padStart(2, "0");
+          const prof = playerProfiles[normalizePlayerKey(name)];
+          const ptsTag = prof && prof.points > 0 ? ` (${prof.points} PTS)` : "";
+          return `<option value="${escapeHtml(name)}">#${num} — ${escapeHtml(name)}${ptsTag}</option>`;
+        })
+        .join("");
+
+      select.innerHTML = optionsHtml;
+      select.selectedIndex = 0;
+    }
+
+    function startPlaying() {
+      // Prevent changing profile if already locked in on this device
+      if (activePlayerKey && playerProfiles[activePlayerKey]) {
+        renderPlayScreen(false);
+        showScreen("screen-play");
+        showToast("🔒 Your profile is locked on this phone.", "info");
+        return;
+      }
+
+      JungleAudioEngine.ensureStarted();
+
+      const selectEl = document.getElementById("player-select");
+      const chosenName = formatDisplayName(selectEl ? selectEl.value : "");
+
+      if (!chosenName) {
+        showToast("Please select your name to start!", "error");
+        return;
+      }
+
+      activatePlayerByName(chosenName);
+    }
+
+    function activatePlayerByName(rawName) {
+      const res = getOrCreateProfile(rawName);
+      if (!res) return;
+
+      activePlayerKey = res.key;
+      ensureProfileHasValidMission(res.profile);
+      saveProfilesLocal();
+      syncProfileToFirestore(activePlayerKey);
+
+      renderPlayScreen(true);
+      showScreen("screen-play");
+      triggerWelcomeCelebration(res.profile.displayName);
+    }
+
+    function switchPlayer() {
+      if (activePlayerKey && playerProfiles[activePlayerKey]) {
+        showToast("🔒 Profile is locked to prevent tampering.", "info");
+        return;
+      }
+      populatePlayerEntryScreen();
+      showScreen("screen-entry");
+    }
+
+    // Host-only helper (inside PIN-protected Host HQ) in case an organizer needs to unlock a phone
+    function hostUnlockDeviceProfile() {
+      activePlayerKey = "";
+      saveProfilesLocal();
+      populatePlayerEntryScreen();
+      showScreen("screen-entry");
+      showToast("🔓 Device profile unlocked by Host.", "info");
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. PROCEDURAL CALMING JUNGLE AMBIENCE ENGINE (DEFAULT ON)
+    // -------------------------------------------------------------------------
+    const JungleAudioEngine = {
+      ctx: null,
+      masterGain: null,
+      isEnabled: true,
+      screenMode: "home",
+      isRunning: false,
+      hasPlayedInitialCue: false,
+      birdTimer: null,
+      kalimbaTimer: null,
+
+      loadPrefs() {
+        // Default ON: mild & hearable on homescreen, softer once signed in
+        this.isEnabled = true;
+      },
+
+      getTargetGain() {
+        if (!this.isEnabled) return 0;
+        // Mild & clearly hearable on homescreen (0.34); reduced gentle level once signed in (0.16)
+        return this.screenMode === "home" ? 0.34 : 0.16;
+      },
+
+      setScreenMode(mode) {
+        this.screenMode = mode === "home" ? "home" : "play";
+        if (this.masterGain && this.ctx && this.ctx.state === "running") {
+          this.masterGain.gain.setTargetAtTime(this.getTargetGain(), this.ctx.currentTime, 0.45);
+        }
+      },
+
+      initGraph() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        const ctx = new AudioCtx();
+        this.ctx = ctx;
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        masterGain.connect(ctx.destination);
+        this.masterGain = masterGain;
+
+        // Create 6-second seamless pink/brown noise buffer for rainforest breeze & stream
+        const sampleRate = ctx.sampleRate;
+        const length = sampleRate * 6;
+        const noiseBuffer = ctx.createBuffer(1, length, sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.14;
+          b6 = white * 0.115926;
+          data[i] = pink;
+        }
+
+        // Layer 1: Whisper-Soft Distant Rainforest Breeze (toned way down to avoid static/buzz)
+        const breezeSource = ctx.createBufferSource();
+        breezeSource.buffer = noiseBuffer;
+        breezeSource.loop = true;
+
+        const breezeLowpass = ctx.createBiquadFilter();
+        breezeLowpass.type = "lowpass";
+        breezeLowpass.frequency.setValueAtTime(320, ctx.currentTime);
+        breezeLowpass.Q.setValueAtTime(0.5, ctx.currentTime);
+
+        const breezeGain = ctx.createGain();
+        breezeGain.gain.setValueAtTime(0.08, ctx.currentTime);
+
+        const breezeLfo = ctx.createOscillator();
+        breezeLfo.type = "sine";
+        breezeLfo.frequency.setValueAtTime(0.08, ctx.currentTime);
+        const breezeLfoDepth = ctx.createGain();
+        breezeLfoDepth.gain.setValueAtTime(90, ctx.currentTime);
+        breezeLfo.connect(breezeLfoDepth);
+        breezeLfoDepth.connect(breezeLowpass.frequency);
+
+        breezeSource.connect(breezeLowpass);
+        breezeLowpass.connect(breezeGain);
+        breezeGain.connect(masterGain);
+
+        // Layer 2: Subtle Distant River Murmur
+        const streamSource = ctx.createBufferSource();
+        streamSource.buffer = noiseBuffer;
+        streamSource.loop = true;
+
+        const streamBandpass = ctx.createBiquadFilter();
+        streamBandpass.type = "bandpass";
+        streamBandpass.frequency.setValueAtTime(420, ctx.currentTime);
+        streamBandpass.Q.setValueAtTime(0.9, ctx.currentTime);
+
+        const streamGain = ctx.createGain();
+        streamGain.gain.setValueAtTime(0.05, ctx.currentTime);
+
+        const streamLfo = ctx.createOscillator();
+        streamLfo.type = "sine";
+        streamLfo.frequency.setValueAtTime(0.15, ctx.currentTime);
+        const streamLfoDepth = ctx.createGain();
+        streamLfoDepth.gain.setValueAtTime(75, ctx.currentTime);
+        streamLfo.connect(streamLfoDepth);
+        streamLfoDepth.connect(streamBandpass.frequency);
+
+        streamSource.connect(streamBandpass);
+        streamBandpass.connect(streamGain);
+        streamGain.connect(masterGain);
+
+        // Continuous triangle-wave pad removed to eliminate constant background buzzing;
+        // Bird chirps and kalimba notes remain unchanged.
+        breezeSource.start();
+        breezeLfo.start();
+        streamSource.start();
+        streamLfo.start();
+        this.isRunning = true;
+      },
+
+      playInitialRunningMotif() {
+        if (this.hasPlayedInitialCue || !this.isEnabled || !this.ctx || this.ctx.state !== "running") {
+          return;
+        }
+        this.hasPlayedInitialCue = true;
+        setTimeout(() => {
+          if (this.isEnabled && this.ctx && this.ctx.state === "running") {
+            this.triggerWarmKalimbaNote();
+          }
+        }, 120);
+        setTimeout(() => {
+          if (this.isEnabled && this.ctx && this.ctx.state === "running") {
+            this.triggerSoftBirdChirp();
+          }
+        }, 680);
+        setTimeout(() => {
+          if (this.isEnabled && this.ctx && this.ctx.state === "running") {
+            this.triggerWarmKalimbaNote();
+          }
+        }, 1250);
+      },
+
+      scheduleNatureEvents() {
+        if (this.ctx && this.ctx.state === "running") {
+          this.playInitialRunningMotif();
+        }
+        if (this.birdTimer || this.kalimbaTimer || !this.isEnabled) return;
+
+        // Layer 4: Soft Distant Bird Chirps
+        const queueBird = () => {
+          const delayMs = 3400 + Math.random() * 4600;
+          this.birdTimer = setTimeout(() => {
+            if (this.isEnabled && this.ctx && this.ctx.state === "running") {
+              this.triggerSoftBirdChirp();
+            }
+            if (this.isEnabled) queueBird();
+          }, delayMs);
+        };
+
+        // Layer 5: Warm Pentatonic Kalimba Ambient Notes
+        const queueKalimba = () => {
+          const delayMs = 2600 + Math.random() * 3800;
+          this.kalimbaTimer = setTimeout(() => {
+            if (this.isEnabled && this.ctx && this.ctx.state === "running") {
+              this.triggerWarmKalimbaNote();
+            }
+            if (this.isEnabled) queueKalimba();
+          }, delayMs);
+        };
+
+        queueBird();
+        queueKalimba();
+      },
+
+      clearEventTimers() {
+        if (this.birdTimer) { clearTimeout(this.birdTimer); this.birdTimer = null; }
+        if (this.kalimbaTimer) { clearTimeout(this.kalimbaTimer); this.kalimbaTimer = null; }
+      },
+
+      triggerSoftBirdChirp() {
+        if (!this.ctx || !this.masterGain) return;
+        const now = this.ctx.currentTime;
+        const notes = Math.random() > 0.45 ? 2 : 3;
+        const baseFreq = 1650 + Math.random() * 550;
+
+        for (let i = 0; i < notes; i++) {
+          const start = now + i * 0.17;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(baseFreq * (i % 2 === 0 ? 1 : 1.18), start);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * (i % 2 === 0 ? 1.24 : 0.94), start + 0.12);
+
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(0.18, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(start);
+          osc.stop(start + 0.17);
+        }
+      },
+
+      triggerWarmKalimbaNote() {
+        if (!this.ctx || !this.masterGain) return;
+        const pentatonic = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25];
+        const freq = pentatonic[Math.floor(Math.random() * pentatonic.length)];
+        const now = this.ctx.currentTime;
+
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const noteGain = this.ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        overtone.type = "triangle";
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        const overtoneGain = this.ctx.createGain();
+        overtoneGain.gain.setValueAtTime(0.05, now);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1400, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.linearRampToValueAtTime(0.24, now + 0.02);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+
+        osc.connect(filter);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(filter);
+        filter.connect(noteGain);
+        noteGain.connect(this.masterGain);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 1.5);
+        overtone.stop(now + 1.5);
+      },
+
+      unlockFromGesture() {
+        if (!this.isEnabled) return;
+        try {
+          this.initGraph();
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().then(() => {
+              if (this.masterGain && this.ctx) {
+                this.masterGain.gain.setTargetAtTime(this.getTargetGain(), this.ctx.currentTime, 0.25);
+              }
+              this.playInitialRunningMotif();
+            }).catch(() => {});
+          }
+          if (this.ctx && this.ctx.state === "running") {
+            if (this.masterGain) {
+              this.masterGain.gain.setTargetAtTime(this.getTargetGain(), this.ctx.currentTime, 0.25);
+            }
+            this.playInitialRunningMotif();
+          }
+          this.scheduleNatureEvents();
+        } catch (_) {}
+      },
+
+      async ensureStarted() {
+        if (!this.isEnabled) return;
+        try {
+          this.initGraph();
+          if (this.ctx && this.ctx.state === "suspended") {
+            await this.ctx.resume();
+          }
+          if (this.masterGain && this.ctx && this.ctx.state === "running") {
+            this.masterGain.gain.setTargetAtTime(this.getTargetGain(), this.ctx.currentTime, 0.3);
+          }
+          this.scheduleNatureEvents();
+        } catch (_) {}
+      }
+    };
+
+    // -------------------------------------------------------------------------
+    // 10. HOST HQ PASSCODE MODAL (PASSCODE: 2371)
+    // -------------------------------------------------------------------------
+    function openHostPasscodeModal() {
+      const input = document.getElementById("host-passcode-input");
+      const err = document.getElementById("host-passcode-error");
+      input.value = "";
+      err.textContent = "";
+      document.getElementById("host-passcode-modal").classList.remove("hidden");
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeHostPasscodeModal() {
+      document.getElementById("host-passcode-modal").classList.add("hidden");
+    }
+
+    function handlePasscodeInput(val) {
+      const cleaned = val.replace(/\D/g, "").slice(0, 4);
+      document.getElementById("host-passcode-input").value = cleaned;
+      document.getElementById("host-passcode-error").textContent = "";
+      if (cleaned.length === 4) {
+        submitHostPasscode();
+      }
+    }
+
+    function submitHostPasscode() {
+      const val = document.getElementById("host-passcode-input").value;
+      if (val === HOST_PASSCODE) {
+        closeHostPasscodeModal();
+        playChime(780, 0.08);
+        openHostHQ();
+      } else {
+        const card = document.getElementById("host-passcode-card");
+        card.classList.remove("shake-error");
+        void card.offsetWidth;
+        card.classList.add("shake-error");
+        document.getElementById("host-passcode-error").textContent = "Incorrect passcode. Try again.";
+        document.getElementById("host-passcode-input").value = "";
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. SCREEN 3: HOST HQ (TAB 1: LIVE TALLY & EXPANDABLE TASK AUDIT DEFAULT)
+    // -------------------------------------------------------------------------
+    function openHostHQ() {
+      document.getElementById("host-roster-textarea").value = appConfig.roster.join("\n");
+      updateRosterLineCounter();
+      renderHostMissionsList();
+      renderLiveTallyList();
+      switchHostTab("tally");
+      showScreen("screen-host");
+    }
+
+    function exitHostHQ() {
+      if (getActiveProfile()) {
+        renderPlayScreen(false);
+        showScreen("screen-play");
+      } else {
+        populatePlayerEntryScreen();
+        showScreen("screen-entry");
+      }
+    }
+
+    function switchHostTab(tabName) {
+      ["tally", "roster", "missions", "share"].forEach((t) => {
+        const panel = document.getElementById(`host-panel-${t}`);
+        const btn = document.getElementById(`host-tab-btn-${t}`);
+        const isActive = t === tabName;
+        panel.classList.toggle("hidden", !isActive);
+        btn.className = isActive
+          ? "btn-host-bold py-2.5 px-1 rounded-xl text-[11px] sm:text-xs transition bg-amber-400 text-emerald-950"
+          : "btn-host-bold py-2.5 px-1 rounded-xl text-[11px] sm:text-xs transition text-slate-300 hover:text-white";
+      });
+
+      if (tabName === "tally") {
+        renderLiveTallyList();
+      }
+    }
+
+    // --- TAB 1: AUTOMATIC LIVE TALLY & EXPANDABLE TASK AUDIT ---
+    function getMergedAllPlayersList() {
+      const seenKeys = new Set();
+      const merged = [];
+
+      appConfig.roster.forEach((name, idx) => {
+        const key = normalizePlayerKey(name);
+        seenKeys.add(key);
+        const prof = playerProfiles[key];
+        const history = prof && Array.isArray(prof.completedHistory) ? prof.completedHistory : [];
+        merged.push({
+          key,
+          rosterNum: String(idx + 1).padStart(2, "0"),
+          displayName: prof ? prof.displayName : name,
+          history,
+          points: history.length * 100
+        });
+      });
+
+      Object.keys(playerProfiles).forEach((key) => {
+        if (seenKeys.has(key)) return;
+        const prof = playerProfiles[key];
+        const history = Array.isArray(prof.completedHistory) ? prof.completedHistory : [];
+        merged.push({
+          key,
+          rosterNum: "EXT",
+          displayName: prof.displayName || key,
+          history,
+          points: history.length * 100
+        });
+      });
+
+      merged.sort((a, b) => b.points - a.points || a.displayName.localeCompare(b.displayName));
+      return merged;
+    }
+
+    function toggleHostPlayerExpand(playerKey) {
+      if (expandedHostPlayerKeys.has(playerKey)) {
+        expandedHostPlayerKeys.delete(playerKey);
+      } else {
+        expandedHostPlayerKeys.add(playerKey);
+      }
+      renderLiveTallyList();
+    }
+
+    function toggleHostTaskVerified(playerKey, entryUid) {
+      const prof = playerProfiles[playerKey];
+      if (!prof || !Array.isArray(prof.completedHistory)) return;
+      const entry = prof.completedHistory.find((item) => item.uid === entryUid);
+      if (!entry) return;
+
+      entry.verifiedByHost = !entry.verifiedByHost;
+      saveProfilesLocal();
+      syncProfileToFirestore(playerKey);
+      playChime(entry.verifiedByHost ? 760 : 480, 0.06);
+      renderLiveTallyList();
+    }
+
+    function hostRemoveTaskEntry(playerKey, entryUid) {
+      const prof = playerProfiles[playerKey];
+      if (!prof || !Array.isArray(prof.completedHistory)) return;
+      const idx = prof.completedHistory.findIndex((item) => item.uid === entryUid);
+      if (idx === -1) return;
+
+      const [removed] = prof.completedHistory.splice(idx, 1);
+      prof.points = prof.completedHistory.length * 100;
+
+      saveProfilesLocal();
+      syncProfileToFirestore(playerKey);
+      playChime(400, 0.07);
+      renderLiveTallyList();
+      showToast(`Removed "${removed.title}" from ${prof.displayName} (-100 PTS).`, "info");
+    }
+
+    function renderLiveTallyList() {
+      const query = (document.getElementById("tally-search-input").value || "").trim().toLowerCase();
+      const ranked = getMergedAllPlayersList();
+
+      const topThree = ranked.slice(0, 3);
+      const medals = ["🥇", "🥈", "🥉"];
+      document.getElementById("top-agents-podium").innerHTML = topThree
+        .map((agent, rankIdx) => {
+          return `
+            <div class="expedition-subcard border-amber-400/25 p-2.5 text-center">
+              <div class="text-base">${medals[rankIdx]}</div>
+              <div class="text-xs text-white truncate mt-0.5">${escapeHtml(agent.displayName)}</div>
+              <div class="text-[11px] text-amber-400 mt-0.5">${agent.points} PTS</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const filtered = ranked.filter((item) => {
+        if (!query) return true;
+        return item.displayName.toLowerCase().includes(query) || item.rosterNum.toLowerCase().includes(query);
+      });
+
+      const listEl = document.getElementById("live-tally-list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="py-6 text-center text-xs text-slate-400">No teammate matching "${escapeHtml(query)}".</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((player) => {
+          const isExpanded = expandedHostPlayerKeys.has(player.key);
+          const count = player.history.length;
+          const verifiedCount = player.history.filter((h) => h.verifiedByHost).length;
+
+          let expandedHtml = "";
+          if (isExpanded) {
+            if (count === 0) {
+              expandedHtml = `
+                <div class="mt-3 pt-3 border-t border-emerald-500/15 text-xs text-slate-400 text-center py-2">
+                  No tasks marked completed by ${escapeHtml(player.displayName)} yet.
+                </div>
+              `;
+            } else {
+              const itemsHtml = [...player.history]
+                .reverse()
+                .map((task) => {
+                  const meta = getProofMeta(task.proofType);
+                  return `
+                    <div class="bg-[#0b1914] border ${task.verifiedByHost ? "border-emerald-400/45" : "border-emerald-500/20"} rounded-xl p-3 space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span class="${meta.badgeClass} text-[10px] px-2 py-0.5 rounded-full uppercase">
+                              ${meta.badgeText}
+                            </span>
+                            <span class="text-[11px] text-slate-400">${escapeHtml(task.completedAt || "")}</span>
+                          </div>
+                          <div class="text-xs sm:text-sm text-white">${escapeHtml(task.title)}</div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onclick="hostRemoveTaskEntry('${escapeHtml(player.key)}', '${escapeHtml(task.uid)}')"
+                          class="px-2 py-1 rounded-lg bg-rose-500/15 border border-rose-400/30 text-[11px] text-rose-300 hover:bg-rose-500/25 shrink-0"
+                          title="Void invalid claim"
+                        >
+                          Remove
+                        </button>
+                      </div>
+
+                      <label class="flex items-center gap-2 pt-1.5 border-t border-emerald-500/15 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          ${task.verifiedByHost ? "checked" : ""}
+                          onchange="toggleHostTaskVerified('${escapeHtml(player.key)}', '${escapeHtml(task.uid)}')"
+                          class="w-4 h-4 accent-emerald-500 rounded cursor-pointer"
+                        />
+                        <span class="text-xs ${task.verifiedByHost ? "text-emerald-300" : "text-slate-300"}">
+                          ${task.verifiedByHost ? "✅ Confirmed on WhatsApp" : "Confirmed on WhatsApp"}
+                        </span>
+                      </label>
+                    </div>
+                  `;
+                })
+                .join("");
+
+              expandedHtml = `
+                <div class="mt-3 pt-3 border-t border-emerald-500/15 space-y-2">
+                  ${itemsHtml}
+                </div>
+              `;
+            }
+          }
+
+          return `
+            <div class="expedition-subcard p-3.5 transition">
+              <button
+                type="button"
+                onclick="toggleHostPlayerExpand('${escapeHtml(player.key)}')"
+                class="w-full flex items-center justify-between gap-2 text-left"
+                aria-expanded="${String(isExpanded)}"
+              >
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-mono text-slate-400">#${escapeHtml(player.rosterNum)}</span>
+                    <span class="text-sm text-white truncate">${escapeHtml(player.displayName)}</span>
+                  </div>
+                  <div class="text-xs text-emerald-300/90 mt-0.5">
+                    ${count} task${count === 1 ? "" : "s"}${count > 0 ? ` (${verifiedCount}/${count} confirmed)` : ""}
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs">
+                    ${player.points} PTS
+                  </span>
+                  <span class="text-emerald-300 text-sm transition-transform duration-150 ${isExpanded ? "rotate-180" : ""}">
+                    ▾
+                  </span>
+                </div>
+              </button>
+              ${expandedHtml}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function copyLeaderboardForWhatsApp() {
+      const ranked = getMergedAllPlayersList().filter((a) => a.points > 0);
+
+      const lines = [
+        `🏆 *UNDERCOVER IN KABINI — LIVE LEADERBOARD*`,
+        `--------------------------------`
+      ];
+
+      if (ranked.length === 0) {
+        lines.push(`No completed missions yet! Drop your first proof in the group and mark it complete! 📸🎥🎙️`);
+      } else {
+        ranked.slice(0, 10).forEach((agent, i) => {
+          const prefix = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`;
+          lines.push(`${prefix} *${agent.displayName}* — ${agent.points} PTS (${agent.history.length} missions)`);
+        });
+      }
+
+      const ok = copyToClipboard(lines.join("\n"));
+      showToast(
+        ok ? "Leaderboard copied! Paste into WhatsApp group." : "Could not copy automatically.",
+        ok ? "success" : "error"
+      );
+    }
+
+    // --- TAB 2: ROSTER SETUP ---
+    function getParsedRosterLines() {
+      const raw = document.getElementById("host-roster-textarea").value || "";
+      return raw
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+    }
+
+    function updateRosterLineCounter() {
+      const lines = getParsedRosterLines();
+      document.getElementById("host-roster-counter").textContent = `${Math.min(lines.length, 29)} / 29 Names`;
+    }
+
+    function saveHostRoster() {
+      const lines = getParsedRosterLines();
+      appConfig.roster = normalizeRoster(lines);
+      saveConfigLocal();
+      syncConfigToFirestore();
+      document.getElementById("host-roster-textarea").value = appConfig.roster.join("\n");
+      updateRosterLineCounter();
+      renderLiveTallyList();
+      showToast("29-teammate roster saved & synced!", "success");
+    }
+
+    function resetHostRosterDefault() {
+      appConfig.roster = [...DEFAULT_ROSTER];
+      saveConfigLocal();
+      syncConfigToFirestore();
+      document.getElementById("host-roster-textarea").value = appConfig.roster.join("\n");
+      updateRosterLineCounter();
+      renderLiveTallyList();
+      showToast("Roster reset to Akshaya + Agent 02–29.", "info");
+    }
+
+    // --- TAB 3: MISSION DECK EDITOR ---
+    function renderHostMissionsList() {
+      const countEl = document.getElementById("host-mission-count");
+      const listEl = document.getElementById("host-missions-list");
+      if (!countEl || !listEl) return;
+
+      countEl.textContent = `${appConfig.missions.length} Missions`;
+      listEl.innerHTML = appConfig.missions
+        .map((m) => {
+          const meta = getProofMeta(m.proofType);
+          return `
+            <div class="expedition-subcard p-3.5 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="${meta.badgeClass} text-[10px] px-2 py-0.5 rounded-full uppercase">
+                      ${meta.badgeText}
+                    </span>
+                  </div>
+                  <h4 class="text-sm text-white">${escapeHtml(m.title)}</h4>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onclick="startEditMission('${escapeHtml(m.id)}')"
+                    class="px-2.5 py-1 rounded-lg bg-white/10 text-xs text-slate-200 hover:bg-white/20"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deleteHostMission('${escapeHtml(m.id)}')"
+                    class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/30 text-xs text-rose-300 hover:bg-rose-500/25"
+                  >
+                    Del
+                  </button>
+                </div>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(m.desc)}</p>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function cancelEditMission() {
+      document.getElementById("edit-mission-id").value = "";
+      document.getElementById("mission-form-title").value = "";
+      document.getElementById("mission-form-proof").value = "PHOTO";
+      document.getElementById("mission-form-desc").value = "";
+      document.getElementById("mission-form-heading").textContent = "Add Mission";
+      document.getElementById("mission-form-submit-btn").textContent = "+ Add to Deck";
+      document.getElementById("cancel-edit-mission-btn").classList.add("hidden");
+    }
+
+    function startEditMission(id) {
+      const m = appConfig.missions.find((item) => item.id === id);
+      if (!m) return;
+      document.getElementById("edit-mission-id").value = m.id;
+      document.getElementById("mission-form-title").value = m.title;
+      document.getElementById("mission-form-proof").value = m.proofType || "PHOTO";
+      document.getElementById("mission-form-desc").value = m.desc;
+      document.getElementById("mission-form-heading").textContent = "Edit Mission";
+      document.getElementById("mission-form-submit-btn").textContent = "Save Changes";
+      document.getElementById("cancel-edit-mission-btn").classList.remove("hidden");
+      document.getElementById("mission-form-title").focus();
+    }
+
+    function saveMissionForm() {
+      const editId = document.getElementById("edit-mission-id").value.trim();
+      const title = document.getElementById("mission-form-title").value.trim();
+      const proofType = document.getElementById("mission-form-proof").value;
+      const desc = document.getElementById("mission-form-desc").value.trim();
+
+      if (!title || !desc) {
+        showToast("Please fill in both mission title and instructions.", "error");
+        return;
+      }
+
+      if (editId) {
+        const idx = appConfig.missions.findIndex((m) => m.id === editId);
+        if (idx !== -1) {
+          appConfig.missions[idx] = { id: editId, title, proofType, leg: "Any", desc };
+        }
+        showToast("Mission updated & synced!", "success");
+      } else {
+        appConfig.missions.unshift({
+          id: `custom_${Date.now()}`,
+          title,
+          proofType,
+          leg: "Any",
+          desc
+        });
+        showToast("New mission added to deck & synced!", "success");
+      }
+
+      cancelEditMission();
+      saveConfigLocal();
+      syncConfigToFirestore();
+      renderHostMissionsList();
+    }
+
+    function deleteHostMission(id) {
+      if (appConfig.missions.length <= 2) {
+        showToast("Keep at least 2 missions in the deck!", "error");
+        return;
+      }
+      if (document.getElementById("edit-mission-id").value === id) {
+        cancelEditMission();
+      }
+      appConfig.missions = appConfig.missions.filter((m) => m.id !== id);
+      saveConfigLocal();
+      syncConfigToFirestore();
+      renderHostMissionsList();
+      showToast("Mission deleted & synced.", "info");
+    }
+
+    function restoreDefault24Missions() {
+      cancelEditMission();
+      appConfig.missions = [...DEFAULT_MISSIONS];
+      saveConfigLocal();
+      syncConfigToFirestore();
+      renderHostMissionsList();
+      showToast("Restored all 24 Visual & Audio missions.", "success");
+    }
+
+    // --- TAB 4: SHARE TRIP LINK (#cfg=...) ---
+    function copyToClipboard(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {
+        ok = false;
+      }
+      textarea.remove();
+      return ok;
+    }
+
+    function generateAndCopyTripLink() {
+      const compactPayload = {
+        r: appConfig.roster,
+        m: appConfig.missions.map((m) => ({
+          i: m.id,
+          t: m.title,
+          p: m.proofType,
+          l: m.leg,
+          d: m.desc
+        }))
+      };
+
+      const encoded = encodeConfigToHash(compactPayload);
+      const baseUrl = window.location.href.split("#")[0];
+      const shareUrl = `${baseUrl}#cfg=${encoded}`;
+
+      try {
+        window.history.replaceState(null, "", `#cfg=${encoded}`);
+      } catch (_) {}
+
+      const box = document.getElementById("share-link-box");
+      if (box) {
+        box.textContent = shareUrl;
+        box.classList.remove("hidden");
+      }
+
+      const copied = copyToClipboard(shareUrl);
+      showToast(
+        copied
+          ? "Trip link generated & copied! Paste into WhatsApp."
+          : "Trip link generated below — tap and copy it.",
+        copied ? "success" : "info"
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. EXPOSE HANDLERS TO WINDOW & BOOTSTRAP ON LOAD
+    // -------------------------------------------------------------------------
+    Object.assign(window, {
+      JungleAudioEngine,
+      dismissWelcomeCelebration,
+      switchPlayer,
+      hostUnlockDeviceProfile,
+      openHostPasscodeModal,
+      startPlaying,
+      markMissionCompleted,
+      skipOrRerollMission,
+      toggleCompletedDrawer,
+      undoCompletedMissionByUid,
+      exitHostHQ,
+      switchHostTab,
+      toggleHostPlayerExpand,
+      toggleHostTaskVerified,
+      hostRemoveTaskEntry,
+      copyLeaderboardForWhatsApp,
+      updateRosterLineCounter,
+      saveHostRoster,
+      resetHostRosterDefault,
+      cancelEditMission,
+      saveMissionForm,
+      startEditMission,
+      deleteHostMission,
+      restoreDefault24Missions,
+      generateAndCopyTripLink,
+      closeHostPasscodeModal,
+      handlePasscodeInput,
+      submitHostPasscode
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      JungleAudioEngine.loadPrefs();
+      loadAllLocalState();
+      populatePlayerEntryScreen();
+
+      const activeProf = getActiveProfile();
+      if (activeProf) {
+        ensureProfileHasValidMission(activeProf);
+        renderPlayScreen(false);
+        showScreen("screen-play");
+      } else {
+        showScreen("screen-entry");
+      }
+
+      // Attempt immediate start & unlock calming jungle ambience on any homescreen touch/click
+      JungleAudioEngine.ensureStarted();
+      const unlockAudioOnFirstGesture = () => {
+        JungleAudioEngine.unlockFromGesture();
+        if (JungleAudioEngine.ctx && JungleAudioEngine.ctx.state === "running") {
+          ["pointerdown", "touchstart", "mousedown", "click", "keydown"].forEach((evt) => {
+            window.removeEventListener(evt, unlockAudioOnFirstGesture, true);
+          });
+        }
+      };
+      ["pointerdown", "touchstart", "mousedown", "click", "keydown"].forEach((evt) => {
+        window.addEventListener(evt, unlockAudioOnFirstGesture, { capture: true, passive: true });
+      });
+
+      // Initialize real-time Firebase sync (falls back cleanly to offline cache)
+      initFirebaseSync();
+    });
+  </script>
+</body>
+</html>
