@@ -1374,10 +1374,16 @@
           return;
         }
 
-        const firebaseConfig =
-          typeof __firebase_config === "string"
-            ? JSON.parse(__firebase_config)
-            : __firebase_config;
+      
+const firebaseConfig = {
+  apiKey: "AIzaSyBo33b-32-iAMh0POx_8c9MxBtoMExbLVo",
+  authDomain: "undercover-kabini.firebaseapp.com",
+  projectId: "undercover-kabini",
+  storageBucket: "undercover-kabini.firebasestorage.app",
+  messagingSenderId: "931633497603",
+  appId: "1:931633497603:web:08a36e8258cd7b8298f036",
+  measurementId: "G-EHKTNWZVF3"
+};
 
         if (!firebaseConfig || !firebaseConfig.apiKey) {
           updateSyncIndicators(false);
