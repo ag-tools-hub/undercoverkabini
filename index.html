@@ -833,6 +833,19 @@
           <div id="live-tally-list" class="space-y-2 max-h-[480px] overflow-y-auto pr-0.5">
             <!-- Populated dynamically -->
           </div>
+
+          <!-- Two-Tap Fresh Trip Reset Control -->
+          <div class="pt-3 mt-3 border-t border-emerald-500/15 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-400">Done testing?</span>
+            <button
+              type="button"
+              id="host-reset-all-btn"
+              onclick="handleResetAllPlayersClick()"
+              class="btn-ghost btn-host-bold px-3 py-2 text-[11px] text-rose-200 border-rose-400/35 hover:bg-rose-500/20"
+            >
+              🔄 Reset All Scores (Fresh Start)
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1273,6 +1286,8 @@
     let expandedHostPlayerKeys = new Set();
     let lastUndoSnapshot = null;
     let activeToastTimeout = null;
+    let isResetAllArmed = false;
+    let resetAllConfirmTimer = null;
 
     let db = null;
     let firestoreAppId = "undercover_kabini_default";
@@ -2279,6 +2294,7 @@
       if (fbInput && activeFb) {
         fbInput.value = JSON.stringify(activeFb, null, 2);
       }
+      disarmResetAllButton();
       updateRosterLineCounter();
       renderHostMissionsList();
       renderLiveTallyList();
@@ -2287,6 +2303,7 @@
     }
 
     function exitHostHQ() {
+      disarmResetAllButton();
       if (activePlayerKey && playerProfiles[activePlayerKey]) {
         renderPlayScreen(false);
         showScreen("screen-play");
@@ -2302,6 +2319,79 @@
       populatePlayerEntryScreen();
       showScreen("screen-entry");
       showToast("Device unlocked — ready for a new teammate.", "info");
+    }
+
+    function disarmResetAllButton() {
+      isResetAllArmed = false;
+      if (resetAllConfirmTimer) {
+        clearTimeout(resetAllConfirmTimer);
+        resetAllConfirmTimer = null;
+      }
+      const btn = document.getElementById("host-reset-all-btn");
+      if (btn) {
+        btn.textContent = "🔄 Reset All Scores (Fresh Start)";
+        btn.className = "btn-ghost btn-host-bold px-3 py-2 text-[11px] text-rose-200 border-rose-400/35 hover:bg-rose-500/20";
+      }
+    }
+
+    async function handleResetAllPlayersClick() {
+      const btn = document.getElementById("host-reset-all-btn");
+      if (!isResetAllArmed) {
+        isResetAllArmed = true;
+        if (btn) {
+          btn.textContent = "⚠️ Tap Again to Confirm Reset";
+          btn.className = "btn-host-bold px-3 py-2 rounded-xl text-[11px] bg-rose-500 text-white border border-rose-300";
+        }
+        resetAllConfirmTimer = setTimeout(() => {
+          disarmResetAllButton();
+        }, 4500);
+        return;
+      }
+
+      disarmResetAllButton();
+
+      // Build complete list of all player keys from both roster and existing profiles
+      const allKeysMap = new Map();
+      appConfig.roster.forEach((name) => {
+        const k = normalizePlayerKey(name);
+        if (k) allKeysMap.set(k, name);
+      });
+      Object.keys(playerProfiles).forEach((k) => {
+        if (!allKeysMap.has(k)) {
+          allKeysMap.set(k, playerProfiles[k].displayName || k);
+        }
+      });
+
+      const now = Date.now();
+      const allKeys = Array.from(allKeysMap.keys());
+
+      allKeys.forEach((key) => {
+        const displayName = allKeysMap.get(key);
+        const freshProfile = {
+          displayName,
+          points: 0,
+          currentMissionId: "",
+          completedHistory: [],
+          skippedIds: [],
+          updatedAt: now
+        };
+        ensureProfileHasValidMission(freshProfile);
+        playerProfiles[key] = freshProfile;
+      });
+
+      expandedHostPlayerKeys.clear();
+      saveProfilesLocal();
+      renderLiveTallyList();
+
+      if (activePlayerKey && playerProfiles[activePlayerKey]) {
+        renderPlayScreen(false);
+      }
+
+      if (db && isFirestoreConnected) {
+        await Promise.all(allKeys.map((k) => syncProfileToFirestore(k)));
+      }
+
+      showToast("All player scores & tasks reset to 0 PTS!", "success");
     }
 
     function switchHostTab(tabName) {
@@ -2832,6 +2922,7 @@
       submitHostPasscode,
       exitHostHQ,
       hostUnlockDeviceProfile,
+      handleResetAllPlayersClick,
       switchHostTab,
       renderLiveTallyList,
       clearTallySearch,
