@@ -1067,23 +1067,15 @@
        JAVASCRIPT ENGINE: WEB AUDIO JUNGLE SOUNDSCAPE, FIREBASE SYNC & GAMEPLAY
        ======================================================================= -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // -------------------------------------------------------------------------
-    // OPTIONAL: PASTE YOUR FIREBASE CONFIG HERE (OR IN HOST HQ -> 4. SHARE LINK)
+    // OPTIONAL: PASTE YOUR FIREBASE CONFIG HERE SO THE SHORT URL WORKS EVERYWHERE
     // -------------------------------------------------------------------------
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyBo33b-32-iAMh0POx_8c9MxBtoMExbLVo",
-  authDomain: "undercover-kabini.firebaseapp.com",
-  projectId: "undercover-kabini",
-  storageBucket: "undercover-kabini.firebasestorage.app",
-  messagingSenderId: "931633497603",
-  appId: "1:931633497603:web:08a36e8258cd7b8298f036",
-  measurementId: "G-EHKTNWZVF3"
-};
+    const CUSTOM_FIREBASE_CONFIG = null;
+
     // -------------------------------------------------------------------------
     // 1. CONSTANTS & DEFAULT DATA
     // -------------------------------------------------------------------------
@@ -1287,6 +1279,8 @@ const firebaseConfig = {
     let isFirestoreConnected = false;
     let firebaseAppInstance = null;
     let activeSyncProjectId = "";
+    let unsubConfigListener = null;
+    let unsubProfilesListener = null;
 
     function normalizePlayerKey(name) {
       return String(name || "")
@@ -1768,15 +1762,27 @@ const firebaseConfig = {
           return;
         }
 
+        // Clean up any prior listeners & Firebase app instance before re-initializing
+        if (unsubConfigListener) {
+          try { unsubConfigListener(); } catch (_) {}
+          unsubConfigListener = null;
+        }
+        if (unsubProfilesListener) {
+          try { unsubProfilesListener(); } catch (_) {}
+          unsubProfilesListener = null;
+        }
+        if (firebaseAppInstance) {
+          try { await deleteApp(firebaseAppInstance); } catch (_) {}
+          firebaseAppInstance = null;
+        }
+
         if (typeof __app_id !== "undefined" && __app_id) {
           firestoreAppId = String(__app_id).replace(/[^a-zA-Z0-9_-]/g, "_");
         } else if (firebaseConfig.projectId) {
           firestoreAppId = `kabini_${String(firebaseConfig.projectId).replace(/[^a-zA-Z0-9_-]/g, "_")}`;
         }
 
-        if (!firebaseAppInstance) {
-          firebaseAppInstance = initializeApp(firebaseConfig);
-        }
+        firebaseAppInstance = initializeApp(firebaseConfig, `kabini_app_${Date.now()}`);
         const auth = getAuth(firebaseAppInstance);
         db = getFirestore(firebaseAppInstance);
         activeSyncProjectId = firebaseConfig.projectId || "firebase";
@@ -1795,7 +1801,7 @@ const firebaseConfig = {
         }
 
         const configRef = doc(db, "artifacts", firestoreAppId, "public", "data", "config", "main");
-        onSnapshot(
+        unsubConfigListener = onSnapshot(
           configRef,
           (snap) => {
             updateSyncIndicators(true, `Connected (${activeSyncProjectId})`);
@@ -1818,12 +1824,12 @@ const firebaseConfig = {
           },
           (err) => {
             console.warn("Firestore config listener error:", err);
-            updateSyncIndicators(false, `Sync error: ${err.code || "Check Firestore rules"}`);
+            updateSyncIndicators(false, `Sync error: ${err.code || err.message || "Check Firestore rules"}`);
           }
         );
 
         const profilesCol = collection(db, "artifacts", firestoreAppId, "public", "data", "profiles");
-        onSnapshot(
+        unsubProfilesListener = onSnapshot(
           profilesCol,
           (snapshot) => {
             updateSyncIndicators(true, `Connected (${activeSyncProjectId})`);
@@ -1859,12 +1865,12 @@ const firebaseConfig = {
           },
           (err) => {
             console.warn("Firestore profiles listener error:", err);
-            updateSyncIndicators(false, `Sync error: ${err.code || "Check Firestore rules"}`);
+            updateSyncIndicators(false, `Sync error: ${err.code || err.message || "Check Firestore rules"}`);
           }
         );
       } catch (err) {
         console.warn("Running in offline local cache mode:", err);
-        updateSyncIndicators(false, `Sync error: ${err.message || "Offline"}`);
+        updateSyncIndicators(false, `Sync error: ${err.code || err.message || "Offline"}`);
       }
     }
 
@@ -2269,8 +2275,9 @@ const firebaseConfig = {
     function openHostHQ() {
       document.getElementById("host-roster-textarea").value = appConfig.roster.join("\n");
       const fbInput = document.getElementById("host-firebase-config-input");
-      if (fbInput && appConfig.firebaseConfig) {
-        fbInput.value = JSON.stringify(appConfig.firebaseConfig, null, 2);
+      const activeFb = resolveFirebaseConfig();
+      if (fbInput && activeFb) {
+        fbInput.value = JSON.stringify(activeFb, null, 2);
       }
       updateRosterLineCounter();
       renderHostMissionsList();
@@ -2687,8 +2694,18 @@ const firebaseConfig = {
 
     // Tab 4: Firebase Config & Share Link Generator
     function parseFirebaseConfigText(rawText) {
-      const cleaned = String(rawText || "").trim();
+      let cleaned = String(rawText || "")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/\/\/.*$/gm, "")
+        .trim();
       if (!cleaned) return null;
+
+      // If user pasted the full Firebase Console SDK snippet, jump to firebaseConfig first
+      const cfgIdx = cleaned.indexOf("firebaseConfig");
+      if (cfgIdx !== -1) {
+        cleaned = cleaned.slice(cfgIdx);
+      }
+
       const firstBrace = cleaned.indexOf("{");
       const lastBrace = cleaned.lastIndexOf("}");
       if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) return null;
@@ -2699,6 +2716,7 @@ const firebaseConfig = {
       } catch (_) {
         const jsonified = objSlice
           .replace(/,\s*([}\]])/g, "$1")
+          .replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, '"$1"')
           .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
         try {
           return JSON.parse(jsonified);
@@ -2726,7 +2744,6 @@ const firebaseConfig = {
       };
 
       saveConfigLocal();
-      firebaseAppInstance = null;
       initFirebaseSync();
       showToast("Firebase config saved! Re-generate your Share Link so friends get it.", "success");
     }
